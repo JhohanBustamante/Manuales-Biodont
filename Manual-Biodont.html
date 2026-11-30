@@ -174,8 +174,8 @@ table.constancia td{height:42px}
 
 <h1>Manual de Biodont</h1>
 <p class="sub">Sistema de gestión para consultorio odontológico · Versión 1.0</p>
-<p class="sub" id="build-manual">Describe Biodont con el servidor <code>0a2cce7</code> y las pantallas <code>8b5c2a6</code> (versión de la pantalla <code>main-6RF6ECQT</code>) · revisado el 2026-11-24.</p>
-<!-- Detalle técnico: servidor (backend) 0a2cce7, pantallas (front odontograma) 8b5c2a6, bundle main-6RF6ECQT (master con la tanda «pedidos del consultorio» P1–P7 y Q1–Q8 y la medicación actual con radios, desplegado el 2026-11-24); validado el 2026-11-24. Si la versión de su pantalla es otra, este manual puede no coincidir. -->
+<p class="sub" id="build-manual">Describe Biodont con el servidor <code>0a2cce7</code> y las pantallas <code>8b5c2a6</code> (versión de la pantalla <code>main-6RF6ECQT</code>) · revisado el 2026-11-24 · revisado el 2026-11-27 (paquete DOC3).</p>
+<!-- Detalle técnico: servidor (backend) c12450a7, pantallas (front odontograma) 019bb75, bundle main-6ANQQ5HO (master tras la tercera ventana del 2026-11-29); validado el 2026-11-29. Si la versión de su pantalla es otra, este manual puede no coincidir. -->
 
 <div class="caja nota">
   <span class="et">Cómo está organizado</span>
@@ -243,7 +243,7 @@ como se comporta:</p>
 
 <div class="caja aviso">
   <span class="et">Si se equivoca cinco veces</span>
-  <p>El sistema bloquea los intentos durante <b>15 minutos</b>. El bloqueo es <strong>de esa cuenta en ese equipo</strong>: si usted agota los cinco intentos en el computador del mostrador, sus compañeros <strong>sí pueden entrar</strong> desde ahí con su propio correo. Espere los 15 minutos o entre desde otro equipo.</p>
+  <p>El sistema bloquea los intentos durante <b>15 minutos</b>. El bloqueo es <strong>de esa cuenta desde esa red</strong>: si usted agota los cinco intentos en el computador del mostrador, sus compañeros <strong>sí pueden entrar</strong> desde ahí con su propio correo. El sistema cuenta los intentos por la <strong>dirección de red desde la que se entra y el correo</strong>: no distingue computadores, y los de un mismo consultorio suelen salir a internet por el mismo router, con la misma dirección. Espere los 15 minutos; entrar desde otro computador de la misma red no lo evita.</p>
 </div>
 
 <div class="caja nota">
@@ -254,7 +254,7 @@ como se comporta:</p>
     <li><b class="btn">Salir solo en este equipo</b> — cierra su sesión <b>aquí</b>. Si la tenía
     abierta en la tablet o en otro computador, <b>esas siguen funcionando</b>. Es lo que conviene
     cuando termina en el mostrador y deja su consulta abierta.</li>
-    <li><b class="btn">Salir en todos los equipos</b> — cierra su sesión <b>en todas partes</b>.
+    <li><b class="btn">Cerrar todas mis sesiones</b> — cierra su sesión <b>en todas partes</b>.
     Es la opción que viene marcada, y la que hay que usar si sospecha que alguien más pudo quedar
     dentro con su cuenta.</li>
   </ul>
@@ -589,7 +589,7 @@ se pueden guardar.</p>
   <li>Busque la cita en la agenda y pulse <b>Reprogramar</b>.</li>
   <li>Indique la <b>nueva fecha y hora</b> (y, si cambia, la duración y el profesional). La ventana no pide motivo del cambio: la
   <b>Nota para la agenda</b> es opcional y sirve para dejarlo escrito.</li>
-  <li>Guarde. El sistema vuelve a comprobar que no choque con otra cita.</li>
+  <li>Guarde. El sistema vuelve a comprobar que no choque con otra cita. Si cambia la <b>hora</b> de una cita <b>Confirmada</b>, vuelve a <b>Programada</b> y se borran su confirmación y su recordatorio: lo que el paciente confirmó valía para la hora anterior, así que hay que confirmarla y recordarla de nuevo.</li>
 </ol>
 
 <h3>Recordar la cita o el control por WhatsApp</h3>
@@ -825,10 +825,10 @@ la atención es una por visita y no se sobrescribe nunca.</p>
 <div class="caja nota">
   <span class="et">Si el paciente aún no tiene historia clínica abierta</span>
   <p>Para registrar la primera atención, su historia clínica tiene que estar abierta. Si no lo está, la pantalla lo dice
-  —<i>«Para registrar una atención hace falta abrir antes su historia clínica»</i>— y ofrece el enlace
-  <b class="btn">Abrir la historia clínica</b>. Ese enlace <b>solo lleva</b> a la historia del paciente: no la abre. La abre allí
-  <b>el odontólogo o Administración</b> (ver <a href="#historia">Abrir y llenar la historia clínica</a>); después se vuelve a la
-  atención y ya se puede registrar. El auxiliar no abre historias.</p>
+  —<i>«Para registrar una atención hace falta abrir antes su historia clínica»</i>—. Al <b>odontólogo y a Administración</b> les ofrece el botón
+  <b class="btn">Ir a abrir la historia clínica</b>, que <b>solo lleva</b> a la historia del paciente: no la abre; allí la abre el botón «Abrir historia clínica»
+  (ver <a href="#historia">Abrir y llenar la historia clínica</a>) y después se vuelve a la atención. Al <b>auxiliar</b> no se le ofrece ningún botón: la pantalla le dice
+  «Pídele al odontólogo o a Administración que la abra; después podrás registrar la atención.»</p>
 </div>
 
 <p>Arriba se ven los cuatro pasos del ciclo —<b>Sin firmar</b>, <b>Revisada</b>, <b>Firmada</b>,
@@ -876,8 +876,9 @@ remisiones</b>, <b>Archivos</b> y <b>Constancias y correcciones</b>.</p>
   <li>En <b>Próximo control</b> elija un atajo (1 semana, 15 días, 1 mes, 6 meses) o una fecha, y
   el motivo. Recepción lo verá en su Inicio para agendarlo.</li>
   <li>Al final de la pestaña <b>Consulta</b> está <b>Medicación</b>, con <b>Sí</b> / <b>No</b> y <b class="btn">+ Agregar medicamento</b>. Cada medicamento se
-  receta como una <b>fórmula médica</b>, con su revisión de alergias, y queda <b>ligada a esta atención</b>: <b class="btn">+ Agregar medicamento</b> (o
-  elegir <b>Sí</b>) abre la fórmula en la historia clínica y, al emitirla, usted <b>vuelve solo a la atención</b>. La lista muestra cada medicamento con la fecha de su
+  receta como una <b>fórmula médica</b>, con su revisión de alergias, y queda <b>ligada a esta atención</b>: <b class="btn">+ Agregar medicamento</b> abre la
+  fórmula en la historia clínica y, al emitirla, usted <b>vuelve solo a la atención</b>. Marcar <b>Sí</b> no salta a ninguna parte: aparece el botón
+  <b class="btn">Escribir la fórmula</b>, que es el que la abre. La lista muestra cada medicamento con la fecha de su
   fórmula. <b>«Sí» no se guarda aparte</b>: significa que hay fórmulas vigentes ligadas a esta atención; mientras las haya, «No» está deshabilitado y, para quitar
   una, se anula desde <b>Fórmulas médicas</b>. Se puede agregar medicación en una atención ya firmada: la fórmula es su propio documento. Como las fórmulas son
   solo del odontólogo, a quien no puede verlas la sección le dice «No tienes permiso para ver la medicación.»</li>
@@ -1223,8 +1224,9 @@ sus rehabilitaciones. Ningún hallazgo es solo un color: cada marca lleva su sig
   <li>En <b class="btn">Diente completo</b> registre la <b>presencia</b> (presente, o ausente
   <i>con su causa</i>: por caries, agenesia, no erupcionado…), la casilla <b>Extracción indicada</b> (debajo de la presencia: se marca
   aparte, así que un diente puede ser, por ejemplo, temporal persistente, remanente o incluido <i>y</i> tener la extracción indicada;
-  en un diente ausente no se ofrece), el <b>número de raíces</b>, el <b>diagnóstico pulpar</b> —uno
-  solo vigente por diente—, el <b>periápice</b>, el tratamiento pulpar que ya tiene y las
+  en un diente ausente no se ofrece; al marcarla aparece el <a href="#extraccion-motivo">motivo de la extracción</a>), el <b>número de raíces</b>, el
+  <b>diagnóstico pulpar</b> —uno solo vigente por diente—, el <b>periápice</b> —también uno solo: ver <a href="#apical-unico">un diagnóstico apical por diente</a>—, el
+  <b>examen de caries</b> (<a href="#examen-caries">si el diente se examinó</a>), el tratamiento pulpar que ya tiene y las
   rehabilitaciones (corona, prótesis…).</li>
   <li>Lo marcado se guarda solo a los pocos segundos y aparece abajo, en <b>Registro</b>.</li>
 </ol>
@@ -1269,6 +1271,38 @@ borra nada, sino que avisa «El diente N tiene caras registradas: anúlalas ante
   <figcaption>En <b>Diente completo</b>: la presencia, la casilla <b>Extracción indicada</b> y el número de raíces (hasta cinco).</figcaption>
 </figure>
 
+<div class="caja nota" id="extraccion-motivo">
+  <span class="et">Motivo de la extracción indicada</span>
+  <p>Al marcar <b>Extracción indicada</b>, debajo aparece <b>Motivo de la extracción</b>, opcional: <b>Sin motivo registrado</b> (lo que trae por defecto),
+  <b>por caries</b>, <b>por ortodoncia</b>, <b>por enfermedad periodontal</b> o <b>por otra razón</b>. No se preselecciona nada. El motivo cambia cómo la
+  cuentan los <a href="#indices-caries">índices de caries</a>: con <b>por caries</b> o sin motivo registrado cuenta como cariado (C, o «e» en temporales);
+  con cualquiera de los otros tres, no cuenta. Los índices dicen cuántas extracciones indicadas van sin motivo («N extracciones indicadas sin motivo
+  registrado: cuentan como caries… con otro motivo no contarían»). Las cifras de lo ya registrado no cambian: lo que no tiene motivo sigue contando como antes.
+  El motivo se ve también en el Registro, en el Historial del diente («Extracción indicada, por ortodoncia») y en el PDF.</p>
+</div>
+<div class="caja nota" id="examen-caries">
+  <span class="et">Examen de caries: qué dientes se examinaron</span>
+  <p>En <b>Diente completo</b>, <b>Examen de caries</b> tiene tres opciones: <b>Sin evaluar</b> (lo que trae todo diente; nunca se marca solo),
+  <b>Examinada</b> y <b>No evaluable</b>. Esta última pide el <b>motivo por el que no se pudo evaluar</b> («Cálculo abundante», por ejemplo). La pantalla lo
+  explica: solo un diente «Examinada» sin hallazgo cuenta como sano en los índices; un hallazgo cuenta aunque el diente no esté marcado.</p>
+  <p>Para no marcarlos de uno en uno, arriba de los índices está el cuadro <b>Cobertura del examen de caries</b>: elija el <b>Grupo de dientes</b>
+  (por ejemplo, «Todos los dientes dibujados») y la pantalla dice, antes de hacer nada, cuáles <b>se marcarían como examinados</b>, cuáles ya tienen una
+  elección y no se tocan, y cuáles no aplican (ausentes o no examinables). Solo al pulsar <b class="btn">Marcar como examinados</b> se marcan. Las versiones
+  guardadas antes no registraban qué dientes se examinaron: el cuadro avisa «Las versiones anteriores no registraban qué dientes se examinaron: márcalos
+  para calcular los índices.»</p>
+</div>
+<figure>
+  <img src="capturas/94-motivo-extraccion-examen.png" alt="Panel Diente completo del premolar 14: Extracción indicada marcada con el motivo «por ortodoncia» y, debajo, Examen de caries en «Sin evaluar» con su explicación">
+  <figcaption>En <b>Diente completo</b>: la extracción indicada con su <b>Motivo de la extracción</b> y el <b>Examen de caries</b>, sin evaluar.</figcaption>
+</figure>
+<div class="caja nota" id="apical-unico">
+  <span class="et">Un diagnóstico apical por diente</span>
+  <p>En <b>Periápice</b> se elige <b>uno solo</b> (periodontitis apical sintomática o asintomática, absceso apical agudo o crónico, tejidos apicales normales); la
+  <b>osteítis condensante</b> es un hallazgo aparte y sí puede acompañar a cualquiera de ellos. Si se intenta guardar dos, el sistema responde con un error: elija uno. Un
+  diente que ya tenía dos registrados antes se sigue leyendo, y su panel avisa «⚠️ Revisar diagnóstico apical: este diente registra a la vez N diagnósticos
+  periapicales… elige uno (al elegirlo se anulan los otros)»; sin elegir, no se guardan cambios de ese diente. El mismo aviso sale en el PDF.</p>
+</div>
+
 <div class="caja nota" id="actividad-apice">
   <span class="et">Actividad y profundidad de la lesión, madurez del ápice</span>
   <p>Tres datos que usan las <a href="#plan-opciones">opciones de tratamiento</a>. Ninguno se supone: sin registrar quedan en <b>No evaluada</b>, que
@@ -1299,7 +1333,7 @@ borra nada, sino que avisa «El diente N tiene caras registradas: anúlalas ante
   el <b>círculo de sus caras</b>, donde se pintan los hallazgos de cada cara. Cada pieza tiene su forma: los incisivos inferiores son más
   estrechos que los superiores y los dientes temporales tienen la corona más baja y las raíces cortas. Se dibujan las raíces que se
   registraron en <b>Número de raíces</b> (hasta cinco) o, si no se registraron, las habituales de la pieza (tres en los molares superiores,
-  dos en los inferiores y en el 14 y el 24, una en los demás). El dibujo es el mismo en la pantalla y en el PDF, y es solo presentación: no
+  dos en los inferiores y en el 14 y el 24, una en los demás). La silueta y la forma de cada estado son las mismas en la pantalla y en el PDF; algunos rellenos de las caras cambian en el impreso, que va en tinta negra, y su leyenda los nombra. El dibujo es solo presentación: no
   cambia lo registrado. Está pendiente de la validación clínica del consultorio.</p>
   <p><b>Cada estado del diente tiene su forma</b>, no solo su color:</p>
   <ul>
@@ -1313,6 +1347,8 @@ borra nada, sino que avisa «El diente N tiene caras registradas: anúlalas ante
     un tornillo en lugar de la raíz. <b>Puente</b>: una barra a la altura de las coronas que une sus dientes; el póntico no tiene raíz.
     <b>Prótesis parcial o total</b>: una base bajo las coronas; los dientes repuestos no tienen raíz. <b>Mantenedor de espacio</b>: un ansa
     sobre el hueco.</li>
+    <li><b>Carilla o corona registrada en una cara</b> (restauración de código ICDAS 6): la cara lleva un <b>patrón de arcos</b> propio, distinto de la restauración y
+    de la corona del diente completo; el rótulo nombra también la incrustación de código 6.</li>
     <li><b>Tratamiento pulpar</b>, en la raíz: la <b>endodoncia</b> contornea la raíz con trazo continuo; la <b>pulpectomía</b>, con trazo
     discontinuo; la <b>pulpotomía</b> es solo la cámara.</li>
   </ul>
@@ -1334,6 +1370,49 @@ borra nada, sino que avisa «El diente N tiene caras registradas: anúlalas ante
   defectuosa del 16; el puente del 24 al 26 con su barra y el póntico sin raíz; la endodoncia del 27 (cinco raíces) contorneando la
   raíz; el implante del 36; la prótesis del 34 y el 35 con su base; y en el 14 los tres niveles de la caries. La leyenda dice, para cada
   marca, dónde va, cómo se ve y su patrón.</figcaption>
+</figure>
+
+<div class="caja nota" id="marcas-raiz">
+  <span class="et">Marcas sobre la raíz: periápice, ápice, reabsorción y radiografías</span>
+  <p>Además del estado del diente, el dibujo marca sobre la <b>raíz</b> lo que se registró en el periápice, el ápice y el tejido duro. Cada forma se distingue sin
+  depender del color, y la leyenda de abajo nombra las que tiene el paciente:</p>
+  <ul>
+    <li><b>Periodontitis apical</b> (sintomática o asintomática): un <b>halo de contorno</b> alrededor de los ápices; el diagnóstico es del diente, no de una raíz.
+    <b>Absceso apical agudo</b>: halo <b>relleno</b>. <b>Absceso apical crónico</b>: halo de contorno con el <b>trayecto discontinuo hasta la encía</b> (la fístula).
+    <b>Osteítis condensante</b>: un halo fino con <b>puntos</b>. Con dos diagnósticos apicales heredados se dibujan las dos marcas (relleno debajo, contorno encima).</li>
+    <li><b>Ápice abierto</b> (inmaduro) tiene su marca en el ápice.</li>
+    <li><b>Reabsorción</b>, con tres datos opcionales en <b>Diente completo</b>: <b>Reabsorción — tipo</b> (fisiológica, patológica o no determinado),
+    <b>Reabsorción — origen</b> (interna o externa) y <b>Reabsorción — dónde (tercio de la raíz)</b>. Sin tercio registrado se dibuja una marca neutra en el tercio medio
+    que dice «sin localizar»: el sistema no inventa dónde está.</li>
+    <li><b>Lesión de un molar temporal</b>: <b>Dónde está la lesión (molar temporal)</b> — furca o ápice; sin dato, la marca va a nivel de pieza.</li>
+    <li>La <b>lesión radicular</b> de una cara se marca con una casilla junto al cuello, del lado de esa cara: borde discontinuo para <b>R1</b> (sin cavidad) y rellena para <b>R2</b> (con cavidad).
+    La etiqueta <b>«Rx N»</b> dice cuántos hallazgos radiográficos se registraron en ese diente.</li>
+  </ul>
+  <p>Todo esto va igual en la pantalla y en el PDF, y es presentación: no cambia lo registrado. Sigue pendiente de la validación clínica del consultorio.</p>
+</div>
+
+<div class="caja nota" id="ortodoncia-retencion">
+  <span class="et">Ortodoncia y retención: lo que el paciente trae</span>
+  <p>Debajo de la cuadrícula, en el diagnóstico, está el panel <b>Ortodoncia y retención</b>. Es de la <b>arcada</b>, no de un diente, y solo registra lo que el paciente
+  <b>ya trae</b>: no es un plan ni genera cobro. Lo dice el propio panel, y que <b>los tipos y estados son una propuesta aún sin validar por el odontólogo</b>: cada nombre lo
+  repite («propuesta, pendiente de validar»).</p>
+  <ul>
+    <li><b>Aparatos</b>: elija el <b>Tipo de aparato</b> (<b>Aparato de ortodoncia fijo</b>, <b>removible</b>, <b>Alineadores transparentes</b>, <b>Otro aparato observado</b> o
+    <b>Tipo no identificado</b>), la <b>Arcada</b> y los dientes que abarca: <b>Dientes no precisados (toda la arcada, sin afirmar cobertura)</b> o <b>Estos dientes</b>, con
+    una casilla por diente. «Otro aparato observado» pide <b>Qué aparato es</b> (obligatorio, hasta 80 caracteres). Puede haber más de un aparato en la misma arcada.
+    <b class="btn">Añadir aparato</b> lo suma; <b class="btn">Quitar</b> lo retira y pide el motivo, como cualquier anulación.</li>
+    <li><b>Retenedores</b>: <b>Retenedor fijo lingual</b> o <b>Retenedor removible</b> (este, con el <b>subtipo</b> opcional: Hawley, termoformado transparente o sin precisar), la
+    arcada y los dientes. Cada retenedor tiene su <b>Integridad</b>: <b>No evaluado</b> (lo que nace; nunca se da por íntegro), <b>Íntegro</b> o <b>Con defectos</b>. Con defectos
+    se marcan uno o los dos —<b>Despegado</b>, <b>Fracturado</b>— y, si se sabe, <b>en qué dientes</b>.</li>
+  </ul>
+  <p>El dibujo lo muestra <b>fuera de la corona y de la raíz</b>: el aparato fijo, una línea continua gruesa por el lado vestibular; el removible y los alineadores, una línea
+  discontinua por el palatino o lingual; el retenedor fijo, una línea fina con un punto por fijación; el removible, una línea fina punteada; el fracturado, un quiebre, y el despegado, una
+  cruz. Lo registrado «sin precisar los dientes» sale en una línea de texto bajo la cuadrícula. También sale en el <b>Registro</b>, el Historial y el PDF. Los odontogramas que ya tenían ortodoncia por arcada pasaron
+  solos a este formato, sin perder lo registrado.</p>
+</div>
+<figure>
+  <img src="capturas/95-ortodoncia-retencion.png" alt="Panel Ortodoncia y retención con un aparato fijo de la arcada superior en los dientes 13 a 23, un removible de la inferior sin precisar dientes, y un retenedor fijo lingual con defectos (despegado en el 41)">
+  <figcaption>El panel <b>Ortodoncia y retención</b>: dos aparatos, un retenedor fijo lingual «Con defectos» (despegado en el 41) y los formularios para añadir.</figcaption>
 </figure>
 
 <div class="caja aviso">
@@ -1373,6 +1452,12 @@ hacer no se confundan.</p>
     <li>La lista del plan tiene la columna <b>Diagnóstico</b>, con lo registrado en el diente o en la cara de cada línea.</li>
     <li>Los avisos del plan llegan también a <a href="#llevar-del-plan">Llevar desde el plan</a>, en la línea a la que se refieren, y el
     PDF del plan imprime el diagnóstico de cada línea con el rótulo «Dx vigente al imprimir».</li>
+    <li>El PDF del plan dice <b>qué diagnóstico usó</b>: «Diagnóstico vigente al imprimir: 1.ª del diagnóstico (n.º X), del dd/mm/aaaa» (o que no hay uno vigente), cita las
+    radiografías del diagnóstico y rotula el código de cada procedimiento como «#N». <b>No congela el diagnóstico</b>: se imprime con el vigente de ese momento.
+    La <b>exodoncia planificada</b> también lleva su <b>aspa</b> en el PDF, igual que en pantalla.</li>
+    <li>La pantalla y el PDF dibujan la <b>presencia del diagnóstico</b> (un implante, un ausente) como contexto: una pieza planificada sobre un implante no lo borra
+    del dibujo, y planificar una corona sobre un implante ya no avisa «ausente». La tabla de todo el plan va <b>agrupada por diente</b> y la fila ya realizada
+    dice también el nombre del procedimiento. La franja «Diagnóstico de este diente» nombra además lo pulpar, lo apical y las radiografías.</li>
   </ul>
 </div>
 
@@ -1488,8 +1573,20 @@ lateral de un diente se ve siempre así.</p>
     descartado se lista en <b>Descartadas en este diente</b>, donde se puede <b>Restaurar</b>. Una opción que sale en las dos ramas de una lesión
     (por ejemplo, la restauración «si activa» y «si inactiva») se descarta en las dos a la vez.</li>
   </ul>
-  <p>Las opciones se calculan con el diagnóstico <b>guardado</b>: después de cambiarlo, se actualizan solas. La tabla es la versión 1.0, validada por
-  el responsable clínico.</p>
+  <ul>
+    <li><b>La fuente de las opciones de la pulpa se elige por lo que aplica al caso, no por la edad</b>: según el diagnóstico, salen las guías de endodoncia de
+    adultos (ESE) o de traumatismo (IADT), o la AAPD donde es la que cubre el caso (dientes temporales y los casos que las otras no cubren); la opción
+    y su cabecera dicen cuál es. Una <b>pulpa vital</b> no ofrece por sí sola la apicificación ni la regenerativa.</li>
+    <li><b>Llevar al plan pide a veces un dato antes</b>: en una opción que depende del ápice, «Para llevarla al plan hay que registrar antes la madurez del ápice (panel del
+    diente · Ápice: abierto o cerrado); lo que ves son las dos ramas posibles»; y en la <b>exodoncia</b>, «Al llevarla al plan se pide el motivo de no restaurabilidad»:
+    se abre un cuadro con ese motivo (obligatorio) y el botón <b class="btn">Llevar al plan con este motivo</b>. Se exige <b>al guardar el plan</b>, en los ítems nuevos de
+    esas opciones.</li>
+    <li>En los <b>implantes</b>, la <b>Instrumentación periimplantar</b> es un ítem propio del plan (sobre el implante, con su CUPS y la fecha al realizarlo): es la constancia
+    que leen las opciones del <a href="#perio-periimplantar">periodontograma</a>, y el ítem guarda su indicación, que la pantalla y el PDF del plan imprimen. Un CUPS genérico no cuenta
+    como esa constancia.</li>
+  </ul>
+  <p>Las opciones se calculan con el diagnóstico <b>guardado</b>: después de cambiarlo, se actualizan solas. La tabla de opciones está en la versión 1.5 y, como todo lo que se ve
+  como propuesta clínica nueva, sigue pendiente de la validación del responsable clínico.</p>
 </div>
 <figure>
   <img src="capturas/71-opciones-tratamiento.png" alt="Opciones de tratamiento del diente 46 con una lesión extensa en la cara oclusal: las ramas «si la lesión está activa» y «si la lesión está inactiva», cada una con la restauración, sus CUPS candidatos, la fuente y los botones Llevar al plan y Descartar">
@@ -1571,14 +1668,19 @@ cirugía, el de la exodoncia. Una línea ya realizada muestra estos datos como t
   </figure>
 </div>
 
-<h3>Índices, corona y radiografías</h3>
+<h3 id="indices-caries">Índices, corona y radiografías</h3>
 <ul>
   <li><b>Índices de caries de esta versión</b>: el COP-D y el C(ICDAS)OP (y el ceo-d en temporales), con sus componentes y sobre
   cuántos dientes se calcularon. Las caries sin clasificar su severidad no entran, y el bloque lo avisa. Cómo cuenta cada caso:
     <ul>
+      <li><b>Un diente sano solo cuenta si se examinó</b> (regla v5): el diente sin hallazgo cuenta como sano únicamente si está marcado <b>Examinada</b>
+      (<a href="#examen-caries">Examen de caries</a>); un hallazgo cuenta aunque el diente no esté marcado. Con dientes <b>sin evaluar</b>, el índice sale
+      <b>«No evaluable»</b> (sin examen ni hallazgo no hay cifra); con un examen incompleto dice <b>«Resultados observados en examen parcial»</b> y cuántos dientes
+      tienen examen marcado, cuántos solo hallazgo, cuántos no evaluables y cuántos siguen sin evaluar; <b>cero solo se da con la cobertura completa</b>. Los
+      <b>No evaluable</b> se excluyen del denominador, a la vista.</li>
       <li>La <b>caries de raíz con cavidad</b> cuenta como cariado (C); la lesión inicial de raíz, no.</li>
-      <li>La <b>extracción indicada</b> (la casilla del diente) se registra también en dientes permanentes y cuenta como cariado (C); en
-      temporales es la «e». Se dibuja con un aspa discontinua. Si el diente además consta incluido, impactado, no erupcionado o retenido,
+      <li>La <b>extracción indicada</b> (la casilla del diente) se registra también en dientes permanentes; <b>cuenta como cariado (C) solo si es por caries o no tiene motivo</b>
+      (<a href="#extraccion-motivo">ver el motivo</a>), y en temporales es la «e». Se dibuja con un aspa discontinua. Si el diente además consta incluido, impactado, no erupcionado o retenido,
       queda fuera del índice, como cualquier diente que no erupcionó; un temporal remanente con la extracción indicada cuenta «e».</li>
       <li>Un temporal <b>ausente por caries</b> cuenta como «e».</li>
       <li>La corona temporal y la corona defectuosa cuentan como obturadas (O), y un diente con tratamiento pulpar sin restauración
@@ -1586,8 +1688,10 @@ cirugía, el de la exodoncia. Una línea ya realizada muestra estos datos como t
       <li>En dentición <b>mixta</b>, los índices se calculan sobre las 28 posiciones de la cuadrícula mixta, más cualquier diente
       registrado fuera de ella.</li>
     </ul>
-  Cada índice dice con qué <b>regla</b> se calculó («· regla v2», vigente desde el 25/11/2026). Los índices no se guardan: se
-  calculan al mirar, así que una versión impresa antes de esa fecha pudo dar otras cifras, y el bloque y el PDF lo avisan.</li>
+  Cada índice dice con qué <b>regla</b> se calculó («· regla v5», vigente desde el 29/11/2026). Los índices no se guardan: se
+  calculan al mirar. Lo que se guardó <b>antes</b> de esa fecha conserva la regla v4 y se rotula <b>«cobertura no confirmada»</b>, sin «evaluados»: para tener la cifra completa hay
+  que marcar los dientes examinados. Atención: <b>un diagnóstico que se edita pasa a la regla v5</b> y sus índices quedan «No evaluable» hasta marcar los dientes examinados.
+  El PDF ya impreso no cambia (ver <a href="#copia-emitida">la copia emitida</a>).</li>
   <li>Al registrar una <b>corona</b>, indique su <b>motivo</b>: por caries cuenta como obturado en el
   COP-D; por otra razón no entra.</li>
   <li><b>Hallazgos radiográficos</b>: elija la radiografía y escriba lo que se ve. La radiografía
@@ -1596,9 +1700,9 @@ cirugía, el de la exodoncia. Una línea ya realizada muestra estos datos como t
   registra en cada atención.</li>
 </ul>
 <figure>
-  <img src="capturas/40-odontograma-indices.png" alt="Bloque Índices de caries de esta versión: COP-D y C(ICDAS)OP con sus componentes, el total, sobre cuántos dientes y la regla v2, y las notas debajo">
-  <figcaption>Los índices se calculan sobre lo guardado de la versión que se ve, y dicen su regla. Debajo, lo que el cálculo
-  cuenta de una forma que conviene saber (aquí, una corona temporal y una endodoncia sin restauración).</figcaption>
+  <img src="capturas/40-odontograma-indices.png" alt="Cuadro Cobertura del examen de caries con su grupo de dientes y el botón Marcar como examinados, y debajo el bloque Índices de caries de esta versión: COP-D y C(ICDAS)OP con «Resultados observados en examen parcial», la regla v5 y las notas">
+  <figcaption>Arriba, <b>Cobertura del examen de caries</b>; debajo, los índices, que dicen su regla y el estado del examen («examen parcial»: aquí solo 2 de 31 dientes tienen
+  examen marcado). Después, lo que el cálculo cuenta de una forma que conviene saber.</figcaption>
 </figure>
 
 <div class="caja nota">
@@ -1612,11 +1716,16 @@ cirugía, el de la exodoncia. Una línea ya realizada muestra estos datos como t
   <p>Los cambios se guardan solos sobre la versión vigente. Cuando se cierra una atención, esa versión queda congelada:
   el siguiente cambio que se marque crea una <b>versión nueva</b> y la anterior se conserva intacta. Las versiones anteriores se
   abren en solo lectura desde <b>Ver otra
-  versión</b> (si hay muchas, <b class="btn">Ver versiones anteriores</b> trae las más viejas), y cada una se puede <b>descargar en PDF</b>. El PDF no se
-  guarda: se arma al descargarlo, así que una versión antigua se imprime con el dibujo y la regla de los índices de hoy (lo registrado no
-  cambia). Hay además un <b>resumen para el
+  versión</b> (si hay muchas, <b class="btn">Ver versiones anteriores</b> trae las más viejas), y cada una se puede <b>descargar en PDF</b>. Cada versión se numera
+  además por tipo: «<b>1.ª versión del diagnóstico</b> (n.º 1)», «1.ª del plan»; el número entre paréntesis es el contador del paciente y no cambia, y el PDF dice los dos.
+  Hay además un <b>resumen para el
   paciente</b>, con los hallazgos en lenguaje sencillo, que se puede imprimir.</p>
-  <p>Un odontograma registrado con el formato anterior se muestra en el formato clínico, con lo
+  <p id="copia-emitida"><b>La copia emitida del PDF.</b> La <b>primera vez</b> que se descarga el PDF de una versión del odontograma (o del periodontograma) se <b>guarda</b>, y las
+  siguientes descargas entregan <b>exactamente el mismo archivo</b>: la pantalla avisa «Copia emitida el …: es el mismo archivo que se emitió entonces. Si cambia lo clínico
+  registrado, se emite una copia nueva; los datos del paciente y del consultorio quedan como se emitieron.» Así, un PDF entregado a un paciente o a un tercero no cambia después
+  con el dibujo o la regla de los índices de hoy. Si cambia lo clínico registrado, la próxima descarga genera otra copia. Si se corrigió un dato del paciente (el nombre, el
+  documento) y el PDF debe salir con el dato nuevo, lo hace <b>Administración</b>: <a href="#v-pacientes">Pacientes → Editar → Copias emitidas</a>.</p>
+<p>Un odontograma registrado con el formato anterior se muestra en el formato clínico, con lo
   que el formato viejo no guardaba marcado como «no consta». Si no se pudo pasar sin perder
   información, la pantalla lo dice con el aviso <b>Este diagnóstico sigue en el formato anterior</b> y el motivo (por ejemplo,
   una corona cuyo código de las caras sale de la corona), y se sigue registrando como hasta ahora. En ese caso aparece el botón
@@ -1734,9 +1843,9 @@ clasifica: lo muestra con su cobertura, y lo que no se pudo calcular dice «no c
 
 <h3 id="perio-diagnostico">El diagnóstico periodontal (clasificación de 2017)</h3>
 <p class="quien"><span class="rol r-odo">Odontólogo</span> lo establece, lo confirma y lo descarta · <span class="rol r-aux">Auxiliar</span> solo transcribe lo ya establecido</p>
-<p>Al final del examen está el cuadro <b>Diagnóstico periodontal</b>. El sistema <b>no clasifica ni propone nada</b>: todo lo elige el odontólogo con el
-examen a la vista, y lo que nadie dio queda en «no consta» o «sin evaluar», nunca como un «no». La única ayuda es la <b>extensión
-calculada</b>, que se propone y el odontólogo acepta o cambia (ver el paso del estadio). Se llena de arriba abajo:</p>
+<p>Al final del examen está el cuadro <b>Diagnóstico periodontal</b>. El sistema <b>no clasifica ni decide</b>: todo lo elige el odontólogo con el
+examen a la vista, y lo que nadie dio queda en «no consta» o «sin evaluar», nunca como un «no». Lo que el sistema calcula se muestra al lado y ninguna cifra decide: en el cuadro, la <b>extensión
+calculada</b> (que se propone y el odontólogo acepta o cambia, ver el paso del estadio), las cifras del odontograma para el estadio (que el odontólogo confirma), y los avisos de coherencia; más arriba, en el resumen del examen, los indicadores y la definición de caso por sus dos vías. El estadio y el grado no se calculan. Se llena de arriba abajo:</p>
 <ol class="pasos">
   <li><b>Categoría</b>: salud gingival (tres variantes), gingivitis inducida por biofilm, periodontitis, o pérdida de inserción por una causa
   independiente de la periodontitis. Según la categoría aparecen las preguntas que corresponden (por ejemplo, en la gingivitis, el contexto y los factores).</li>
@@ -1783,6 +1892,26 @@ calculada</b>, que se propone y el odontólogo acepta o cambia (ver el paso del 
   <p>Si el caso se define por la vía de la pérdida de inserción vestibular u oral, el diagnóstico <b>no se guarda como Definitivo</b> mientras alguna causa
   no periodontal siga «No evaluada»: el sistema avisa cuáles faltan. Como <b>Borrador</b> sí se guarda así. Es a propósito: nadie debe
   dar por periodontitis lo que puede ser una causa independiente sin haberla mirado.</p>
+</div>
+
+<div class="caja nota" id="perio-periimplantar">
+  <span class="et">Otras categorías, avisos y los implantes</span>
+  <p>La lista de <b>Categoría</b> trae, además de las cuatro ya dichas, <b>Enfermedad o condición gingival no inducida por biofilm</b> y <b>Enfermedad periodontal necrosante: gingivitis o estomatitis</b>
+  (la periodontitis necrosante es una <b>forma</b> de la periodontitis, no una categoría). En la forma de manifestación de una enfermedad sistémica se elige la enfermedad de una lista, y el CIE-10
+  propuesto sale con el literal de la fuente, <b>pendiente de validar</b>. Más abajo, en los hallazgos, hay bloques para las fuerzas oclusales traumáticas, los factores del diente y de la prótesis y las recesiones.</p>
+  <p>El cuadro muestra <b>avisos informativos</b> —no bloquean nada— cuando lo elegido y lo registrado no encajan:</p>
+  <ul>
+    <li><b>Grado por evidencia directa</b> sin un examen anterior del paciente en el sistema, o con uno de menos de 60 meses o que no se puede comparar (la progresión de cinco años no se puede
+    medir con él): dice el motivo y pide indicar en las notas de dónde viene la evidencia. <b>Grado por evidencia indirecta</b> sin el dato que lo apoya (pérdida ósea o edad), y <b>estadio
+    elegido sin decir con qué se determinó</b>.</li>
+    <li>En un implante: <b>mucositis</b> con una pérdida ósea que supera la remodelación inicial, <b>periimplantitis</b> sin pérdida ni sangrado ni supuración, y <b>salud periimplantar</b> con
+    sondaje mayor de 5 mm, sangrado o supuración («Berglundh 2018: la salud exige ausencia de sangrado y de supuración»). El sangrado de un implante «indica inflamación periimplantar».</li>
+  </ul>
+  <p>Las <a href="#plan-opciones">opciones de tratamiento</a> de un implante siguen el <b>episodio</b>: la racha de exámenes con la misma condición. Una <b>reevaluación con los objetivos alcanzados</b>
+  lo cierra, y los signos que aparecen después se rotulan <b>«Sospecha de reaparición tras objetivo alcanzado: confirme»</b>: la confirma una instrumentación periimplantar con fecha que no sea de soporte, y entonces se ofrece el paso no
+  quirúrgico antes que el acceso quirúrgico. Un control a <b>menos de seis semanas</b> de la instrumentación no evalúa el objetivo ni cierra el episodio. El <b>cuidado de soporte</b> del implante solo se
+  ofrece tras una reevaluación con los objetivos cumplidos; un implante retirado y repuesto empieza de cero. Estas reglas están pendientes de la validación clínica, y un implante reemplazado en el mismo diente sin un examen entre medias el sistema no lo distingue.</p>
+  <p>El PDF de un examen se entrega, como el del odontograma, como <a href="#copia-emitida">copia emitida</a>.</p>
 </div>
 
 <h3 id="perio-transcribir">Cuando el auxiliar transcribe un diagnóstico</h3>
@@ -1858,7 +1987,7 @@ precios. Sigue apareciendo en el listado de cotizaciones, con la etiqueta <b>Con
   <p><b>El buscador de conversión muestra 6 resultados.</b> Si hay más coincidencias, lo avisa
   («Se muestran 6 de N coincidencias»); afine por <b>documento</b>, que es único, para dar con el suyo.</p>
   <p><b>La cotización caduca a los 180 días</b> de creada, aunque haya elegido una validez menor: el sistema no deja
-  prometer una vigencia que luego no respeta. A los seis meses la marca como vencida por su cuenta.</p>
+  prometer una vigencia que luego no respeta. A los seis meses la anula por su cuenta y queda como <b>Caducada</b> (ver Cotizaciones).</p>
 </div>
 
 <hr>
@@ -1882,7 +2011,9 @@ cuántos siguen sin firma del paciente.</p>
   <b class="btn">Pedir firma</b> para que el paciente lo firme en su celular. <b>Pedir la firma es del
   <span class="rol r-odo">Odontólogo</span> y de <span class="rol r-adm">Administración</span></b>: a Recepción no se le
   ofrece el botón (puede ver si el presupuesto está sin firma, con firma pendiente o firmado). Lo único que Recepción pide
-  firmado es la autorización de tratamiento de datos.</li>
+  firmado es la autorización de tratamiento de datos. Si el presupuesto tiene <b>líneas sin precio</b>, <b>Pedir firma</b> avisa antes —«N líneas sin precio: el
+  paciente firmaría con esas líneas en $0.» (o «1 línea sin precio…»)— y ofrece <b class="btn">Pedir firma aun así</b>: avisa, no impide, y corregir el precio antes es lo
+  mejor.</li>
 </ol>
 
 <figure>
@@ -2333,8 +2464,8 @@ manda la política.</p>
   suya.</li>
   <li>En un equipo que comparte con otros, pulse <b class="btn">Salir</b> antes de levantarse.
   La sesión se cierra sola a las 8 horas, pero en ese tiempo cualquiera que se siente al equipo
-  trabaja con su nombre.</li>
-  <li>Si cree que alguien conoce su contraseña o entró con su cuenta: <b class="btn">Salir en todos los equipos</b>,
+  trabaja con su nombre. Si no hay actividad durante 15 minutos, el sistema <b>bloquea la pantalla</b> y pide la contraseña para seguir (el botón <b class="btn">Bloquear pantalla</b>, en la pregunta de Salir, la bloquea al momento sin perder lo escrito). Bloquear no cierra la sesión: al alejarse del mostrador, mejor Salir.</li>
+  <li>Si cree que alguien conoce su contraseña o entró con su cuenta: <b class="btn">Cerrar todas mis sesiones</b>,
   cambie la contraseña en <b>Mi perfil</b> y avise a Administración (es un incidente, ver abajo).</li>
 </ul>
 
@@ -2428,19 +2559,49 @@ radicada. Todas aparecen en la misma lista.</p>
   cifras: las <b>vencidas</b>, las que <b>vencen en 2 días hábiles o menos</b> y las <b>abiertas</b>.</li>
   <li>Para radicar una a mano, <b class="btn">+ Radicar solicitud</b>: el tipo (consulta o reclamo), por dónde llegó
   (presencial, correo o teléfono), quién la presenta (el titular, su representante legal, un causahabiente o un
-  apoderado), el nombre completo, el documento, <b>un correo o un teléfono</b> y qué solicita. <b>Sin correo ni teléfono no se
-  puede radicar</b>: sin cómo entregar la respuesta, el término corre igual y no se puede cumplir. Un
+  apoderado), el nombre completo, el documento, <b>un correo o un teléfono</b> y qué solicita. Si el titular <b>no tiene correo ni teléfono</b>, en <b>Cómo se le entrega la respuesta</b> elija <b>Presencial: la recoge en el consultorio</b> o <b>Correo físico (con dirección)</b> (con esta, además la dirección de envío): sin una forma de entregar la respuesta, el término corre igual y no se puede cumplir. Al radicar, <b class="btn">Imprimir constancia de radicado</b> da el papel con el número y la fecha límite. Un
   <b>causahabiente</b> (alguien que pide la historia de una persona fallecida) debe además declarar el parentesco, las
   pruebas de fallecimiento y de parentesco, y marcar que <b>se comprometió a no divulgar</b> la información que se le entregue.</li>
   <li>Al radicar, el sistema da el <b>número de radicado</b> (por ejemplo <code>HD-2026-00001</code>) y la fecha en que vence. Dele
   ese número al titular: con él y su documento puede consultar cómo va.</li>
   <li>En cada fila: <b class="btn">Vincular paciente</b> (si el titular es paciente del consultorio: lo busca y lo
   confirma usted, el sistema no lo adivina por el documento), <b class="btn">Responder</b> (el texto que se entrega al
-  titular), <b class="btn">Prorrogar</b> y <b class="btn">Cerrar</b>.</li>
+  titular), <b class="btn">Prorrogar</b> y <b class="btn">Cerrar</b>. Un <b>reclamo</b> tiene además su trámite: <a href="#derechos-tramite">requerir que subsane, trasladar y las comunicaciones</a>.</li>
 </ol>
 <figure>
   <img src="capturas/42-derechos-lista.png" alt="Lista de solicitudes de datos personales con una solicitud radicada">
   <figcaption>Una solicitud recién radicada: número, quién la presenta, cuándo vence y cuántos días hábiles quedan.</figcaption>
+</figure>
+<div class="caja nota" id="derechos-tramite">
+  <span class="et">El trámite de un reclamo: incompleto, traslado y comunicaciones</span>
+  <p>Al radicar un reclamo se puede escribir el <b>Motivo del reclamo, en pocas palabras</b> (opcional): es el que se muestra en la leyenda de la ficha del paciente. Cada fila de un
+  reclamo ofrece, según su estado:</p>
+  <ul>
+    <li><b class="btn">Requerir que subsane</b> (Recepción y Administración): si el reclamo está <b>incompleto</b>, se le dice al interesado <b>qué falta por subsanar</b> y se anota la
+    <b>Comunicación al titular</b>: por qué medio (correo electrónico, teléfono, presencial o correo físico) y <b>¿Llegó?</b> —<b>Entregada: el titular la recibió</b> o <b>Fallida: no llegó (queda anotada y no cuenta)</b>—;
+    el resultado no viene elegido, lo declara quien lo comunicó. El reclamo pasa a <b>Incompleta (requerida)</b> y <b>no corre el reloj de respuesta</b>. Solo se requiere una vez, y antes del plazo que la fila indica
+    («Si está incompleto, se requiere antes del …»). Un requerimiento que no llegó queda anotado y el reclamo sigue en trámite.</li>
+    <li><b class="btn">Subsanó</b> (Recepción y Administración): cuando el interesado completa lo que faltaba, el plazo de 15 días hábiles (prorrogable 8) <b>empieza de nuevo desde ese día</b>.
+    Si pasan <b>dos meses</b> sin subsanar, el sistema <b>propone</b> el desistimiento («Pasaron los dos meses: se propone el desistimiento») y lo confirma solo
+    <span class="rol r-adm">Administración</span> con <b class="btn">Confirmar desistimiento</b>.</li>
+    <li><b class="btn">Trasladar</b> (solo Administración): cuando este consultorio no es el competente, se traslada <b>en 2 días hábiles</b> desde la recepción a quien sí lo es («A quién se traslada») y hay que
+    <b>informar al titular</b>: mientras falte, la fila dice «Falta informar al titular» y ofrece <b class="btn">Avisar el traslado</b>. Pasados los 2 días, la fila lo marca «fuera de los 2 días hábiles».</li>
+    <li><b class="btn">Comunicaciones</b>: la constancia de cada comunicación al titular de esa solicitud (requerimiento, aviso del traslado, aviso de la prórroga, entrega de la respuesta), con medio y resultado.
+    La comunicación es <b>obligatoria</b> al requerir, trasladar, prorrogar y responder, y una que falló no cuenta como hecha: <b>una prórroga cuyo aviso falló no se aplica</b>.</li>
+  </ul>
+  <p>Arriba de la lista, las cifras suman <b>reclamos incompletos</b> y cuántos tienen el desistimiento por confirmar, y avisan de los <b>reclamos sin ficha vinculada</b>: la leyenda «reclamo en trámite» no se puede
+  mostrar si el titular no está vinculado a un paciente (vincúlelo en los 2 días hábiles).</p>
+  <p><b>La leyenda «Reclamo en trámite»</b> aparece arriba de la ficha del paciente vinculado (Pacientes → Editar), <b>desde que el reclamo está completo hasta que se decide</b>, para que nadie lo
+  pase por alto. <b>Todos los roles</b> ven el radicado y desde qué fecha está completo; el <b>motivo</b> solo lo ve <span class="rol r-adm">Administración</span> (medido con los cuatro roles); la
+  petición no se muestra. Solo informa: no bloquea nada. Los plazos de este trámite están a la espera del visto del asesor jurídico del consultorio.</p>
+</div>
+<figure>
+  <img src="capturas/98-derechos-reclamo-incompleto.png" alt="Lista de solicitudes con un reclamo Incompleta (requerida): qué falta por subsanar, sin reloj de respuesta y el desistimiento que se propone después de una fecha; botones Vincular paciente, Constancia, Subsanó, Trasladar, Comunicaciones y Cerrar">
+  <figcaption>Un reclamo <b>Incompleta (requerida)</b>: dice qué se le pidió al titular y que no corre el reloj.</figcaption>
+</figure>
+<figure>
+  <img src="capturas/99-reclamo-en-tramite-ficha.png" alt="Ficha de un paciente con la leyenda Reclamo en trámite, su motivo, el radicado y la fecha desde la que está completo">
+  <figcaption>La leyenda en la ficha, como la ve Administración (con el motivo).</figcaption>
 </figure>
 <div class="caja alto">
   <span class="et">Prorrogar y cerrar no son responder</span>
@@ -2716,7 +2877,7 @@ tiene), y se sigue conservando los 15 años.</p>
 <p>Cada persona ve un sistema distinto. Estos cuatro mapas dicen, de un vistazo, a qué
 entradas del menú lateral llega cada rol y cuáles se le abren con un paciente abierto. Lo que no aparece
 en su mapa <b>no está oculto: no existe para esa persona</b> — el servidor lo rechaza aunque
-alguien escriba la dirección a mano.</p>
+alguien escriba la dirección a mano. (Lo clínico y lo administrativo, sí; unas pocas lecturas de configuración, como el catálogo de Actuaciones, están abiertas a todos a propósito y no traen datos de pacientes.)</p>
 
 <div class="caja nota">
   <span class="et">Lo que tienen los cuatro y no se dibuja</span>
@@ -2850,7 +3011,16 @@ desde la que se llega a todo lo demás del paciente.</p>
   tipoDocumento en «PA» (<b>pasaporte</b>), que admite letras; sin esa columna, un pasaporte se registra a mano desde <b class="btn">Nuevo paciente</b>.</li>
   <li><b>El menú de cada fila</b> — lleva a las pantallas del paciente, incluida
   <a href="#v-documentos">Documentos</a>, que no es una pestaña.</li>
+  <li><b>Editar</b> — la ficha. Si el paciente tiene un reclamo de datos en trámite, arriba sale la leyenda <b>Reclamo en trámite</b>
+  (<a href="#derechos-tramite">ver</a>). Al final de la ficha, solo para <span class="rol r-adm">Administración</span>, la sección <b>Copias emitidas</b>:
+  <b class="btn">Ver copias emitidas</b> trae, sin abrir nada clínico, la lista de los PDF emitidos del odontograma y del periodontograma (cuál, cuándo, «Vigente» o «Reemplazada», y si el archivo
+  guardado no coincide con su huella). Si cambió un dato del paciente (nombre, documento), la copia conserva el de entonces: <b class="btn">Emitir de nuevo</b> pide el <b>motivo de la nueva
+  emisión</b> (entre 5 y 300 caracteres; queda en la copia, con quién y cuándo), la rehace con los datos de hoy y <b>conserva la anterior</b> como «Reemplazada».</li>
 </ul>
+<figure class="estrecha">
+  <img src="capturas/97-copias-emitidas.png" alt="Final de la ficha de un paciente con la sección Copias emitidas: el odontograma, diagnóstico, versión 1, emitido, Vigente, y el cuadro Motivo de la nueva emisión con los botones Emitir de nuevo y Cancelar">
+  <figcaption>Administración: <b>Copias emitidas</b> en la ficha, con el motivo de la nueva emisión.</figcaption>
+</figure>
 <figure>
   <img src="capturas/03-pacientes-lista.png" alt="Listado de pacientes con el buscador">
   <figcaption>El listado se pagina: abajo se indica en qué página está y cuántas hay.</figcaption>
@@ -2916,8 +3086,8 @@ tiene su propia entrada en la barra: no hay otra puerta por la que llegar.</p>
 </ul>
 <div class="caja aviso">
   <span class="et">Caducan a los 180 días</span>
-  <p>Una cotización sin convertir se marca como <b>vencida</b> a los 180 días. No se borra:
-  queda a la vista con su estado.</p>
+  <p>Una cotización sin convertir se <b>anula sola</b> a los 180 días (contados desde su creación o desde su última renovación) y se rotula <b>Caducada</b>. No se borra: queda como constancia, pero la lista la oculta; marque <b>Mostrar caducadas</b> para verla. </p>
+  <p>No es lo mismo que <b>Vencida</b>: una cotización queda vencida cuando pasa su fecha de validez (la que se eligió al crearla). Una vencida <b>no se convierte</b> en presupuesto sin antes pulsar <b class="btn">Renovar con los precios de hoy</b>, que muestra lo que cambia, la renueva y reinicia los 180 días. Renovar solo se ofrece en las vencidas; una <b>Caducada</b> (anulada) ya no se renueva ni se convierte.</p>
 </div>
 
 <h3 id="v-actuaciones">Actuaciones</h3>
@@ -3001,7 +3171,7 @@ rigió cada uno y quién lo registró. Abajo, <b>«¿Qué precio regía el día�
   <li><b>PIN de firma</b> — definirlo o cambiarlo. Ver <a href="#puesta-en-marcha">El PIN de firma</a>.</li>
   <li><b>Firma o sello</b> — dibujarla con el dedo o el ratón, o subir una imagen. Es lo que
   se estampa en los documentos. Aparece a Administración, a los odontólogos y a los auxiliares; <b>Recepción no la tiene</b>.</li>
-  <li><b>Equipo</b> — quién trabaja en el consultorio, qué firma y su registro profesional, y los <b>últimos ingresos del consultorio</b>
+  <li><b>Equipo</b> (solo Administración) — quién trabaja en el consultorio, qué firma y su registro profesional, y los <b>últimos ingresos del consultorio</b>
   (con la opción «Solo fallidos»). Un intento fallido del segundo paso se rotula «Código del segundo paso incorrecto».</li>
   <li><b>Registro profesional</b> — decidir si aparece impreso. El número lo carga
   Administración, no cada persona.</li>
@@ -3064,6 +3234,22 @@ odontogramas.</p>
   <b>No significa que el paciente no tenga alergias</b> — significa que esta cuenta no las
   recibe. Para consultarlas hace falta el perfil de Odontólogo o Auxiliar.</p>
 </div>
+
+<h4 id="copia-integra">Copia íntegra de la historia, para su titular</h4>
+<p class="quien">Solo el <span class="rol r-odo">Odontólogo</span> (medido: Auxiliar, Recepción y Administración reciben 403)</p>
+<p>Al final del Resumen, <b>Copia íntegra de la historia</b> entrega a quien tiene derecho a ella (el propio titular, su representante legal o un apoderado) <b>un ZIP</b> con los documentos del paciente en
+PDF, sus adjuntos y un manifiesto con la huella de cada archivo (también un índice que se abre en el navegador). Se hace así:</p>
+<ol class="pasos">
+  <li>Pulse <b class="btn">Entregar copia…</b> y elija el <b>Vínculo de quien recibe la copia</b> (El propio titular, Representante legal o Apoderado).</li>
+  <li>Escriba el <b>nombre completo</b> y el <b>documento de identidad</b> de quien la recibe: la entrega queda anotada con esos datos.</li>
+  <li><b class="btn">Generar y descargar</b>. La pantalla dice dos huellas: la del manifiesto (la que queda en la constancia) y la del archivo ZIP descargado (la que da <code>shasum -a 256</code> sobre el archivo).</li>
+</ol>
+<p>Cada entrega queda en <b>Copias entregadas</b>, con quién y cuándo la hizo, cuántos archivos llevó y su estado. <b>«Enviada completa» quiere decir que el servidor terminó de enviar el archivo; no prueba que quien
+lo pidió lo haya recibido.</b> Lo que no se pudo copiar se declara con su motivo, y una copia incompleta se puede volver a generar cuando el documento esté disponible. El índice dice qué incluye y qué no.</p>
+<figure>
+  <img src="capturas/96-copia-integra-historia.png" alt="Sección Copia íntegra de la historia del Resumen, con la huella del manifiesto y del ZIP tras entregar y la lista de Copias entregadas con una entrega al propio titular, enviada completa, 8 archivos">
+  <figcaption>Tras entregar: las dos huellas y la constancia en <b>Copias entregadas</b>.</figcaption>
+</figure>
 
 <h3 id="v-atencion">Ficha ▸ Atención</h3>
 <p class="quien">Entran: <span class="rol r-odo">Odontólogo</span> <span class="rol r-aux">Auxiliar</span></p>
@@ -3278,6 +3464,11 @@ abre en su celular o en la tablet que se le pasa, lee el documento y firma con e
     <tr><td>Órdenes de estudio y remisiones (en la atención)</td><td>Sí</td><td>Sí</td><td>No</td><td>No</td></tr>
     <tr><td>Solicitudes de datos personales: radicarlas y vincular al paciente</td><td>No</td><td>No</td><td>Sí</td><td>Sí</td></tr>
     <tr><td>Solicitudes de datos personales: responder, prorrogar y cerrar</td><td>No</td><td>No</td><td>No</td><td>Sí</td></tr>
+    <tr><td>Reclamo: requerir que subsane, marcar «Subsanó» y avisar el traslado</td><td>No</td><td>No</td><td>Sí</td><td>Sí</td></tr>
+    <tr><td>Reclamo: trasladar y confirmar el desistimiento</td><td>No</td><td>No</td><td>No</td><td>Sí</td></tr>
+    <tr><td>Leyenda «Reclamo en trámite» en la ficha</td><td>Sí, sin el motivo</td><td>Sí, sin el motivo</td><td>Sí, sin el motivo</td><td>Sí, con el motivo</td></tr>
+    <tr><td>Copia íntegra de la historia para su titular (ZIP)</td><td>Sí</td><td>No</td><td>No</td><td>No</td></tr>
+    <tr><td>Copias emitidas del odontograma y del periodontograma: ver y «Emitir de nuevo»</td><td>No</td><td>No</td><td>No</td><td>Sí</td></tr>
     <tr><td>Incidentes de seguridad</td><td>No</td><td>No</td><td>No</td><td>Sí</td></tr>
     <tr><td>Cierre del consultorio</td><td>No</td><td>No</td><td>No</td><td>Sí</td></tr>
     <tr><td>Registro de accesos</td><td>Solo el responsable clínico</td><td>No</td><td>No</td><td>No</td></tr>
@@ -3326,7 +3517,10 @@ abre en su celular o en la tablet que se le pasa, lee el documento y firma con e
 <table>
   <tbody>
     <tr><td><b>Borrador</b></td><td>Se está armando.</td></tr>
-    <tr><td><b>Aceptado en parte</b></td><td>El paciente aceptó algunos procedimientos y otros no.</td></tr>
+    <tr><td><b>Entregado al paciente</b></td><td>Ya se le dio el presupuesto y todavía no ha aceptado ninguna línea (puede haber rechazado algunas y tener otras propuestas).</td></tr>
+    <tr><td><b>Aceptado</b></td><td>El paciente aceptó al menos un procedimiento y ya no queda ninguno por decidir (los demás, si los hay, los rechazó).</td></tr>
+    <tr><td><b>Aceptado en parte</b></td><td>El paciente aceptó algún procedimiento y otros siguen propuestos, sin decidir.</td></tr>
+    <tr><td><b>No aceptado</b></td><td>El paciente rechazó todos los procedimientos.</td></tr>
     <tr><td><b>Vencido</b></td><td>Pasó su fecha de validez. Lo que falta por decidir ya no se puede aceptar: se hace uno nuevo con los precios actuales.</td></tr>
     <tr><td><b>Anulado</b></td><td>Sin efecto, con su motivo. Se ve con «Mostrar anulados».</td></tr>
     <tr><td><b>Propuesto</b> (línea)</td><td>Ofrecido, el paciente aún no decide.</td></tr>
@@ -3356,6 +3550,7 @@ abre en su celular o en la tablet que se le pasa, lee el documento y firma con e
 <table>
   <tbody>
     <tr><td><b>Radicada</b></td><td>Recibida; el plazo corre desde ese día.</td></tr>
+    <tr><td><b>Incompleta (requerida)</b></td><td>Un reclamo al que se le pidió al titular que subsane; no corre el reloj hasta que lo haga (o se propone el desistimiento a los dos meses).</td></tr>
     <tr><td><b>Prorrogada</b></td><td>Se amplió el término, informando los motivos al interesado.</td></tr>
     <tr><td><b>Respondida</b></td><td>Se entregó la respuesta al titular.</td></tr>
     <tr><td><b>Cerrada sin respuesta</b></td><td>Se retiró, se trasladó a quien es competente o el interesado desistió.</td></tr>
@@ -3388,7 +3583,7 @@ abre en su celular o en la tablet que se le pasa, lee el documento y firma con e
     <tr>
       <td>No deja entrar y dice que hay demasiados intentos</td>
       <td>Cinco contraseñas falladas desde ese equipo.</td>
-      <td>Espere 15 minutos. Afecta a <strong>su cuenta en ese equipo</strong>, no a sus compañeros.</td>
+      <td>Espere 15 minutos. Afecta a <strong>su cuenta desde esa red</strong>, no a la cuenta de sus compañeros; otro computador de la misma red no lo evita.</td>
     </tr>
     <tr>
       <td>Dice que el código de la app no es correcto</td>
@@ -3422,8 +3617,8 @@ abre en su celular o en la tablet que se le pasa, lee el documento y firma con e
     </tr>
     <tr>
       <td>No deja radicar una solicitud de datos personales</td>
-      <td>Falta un correo o un teléfono: sin una forma de entregar la respuesta no se radica.</td>
-      <td>Pídale al titular un contacto y radique de nuevo. Vea <a href="#derechos">Atender una solicitud sobre datos personales</a>.</td>
+      <td>Falta un correo o un teléfono y no se eligió cómo se entrega la respuesta.</td>
+      <td>Pídale al titular un contacto, o elija en «Cómo se le entrega la respuesta» Presencial o Correo físico, y radique de nuevo. Vea <a href="#derechos">Atender una solicitud sobre datos personales</a>.</td>
     </tr>
     <tr>
       <td>No se puede cerrar un incidente de seguridad</td>
