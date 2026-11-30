@@ -248,17 +248,21 @@ como se comporta:</p>
 
 <div class="caja nota">
   <span class="et">Al salir, el sistema le pregunta hasta dónde</span>
-  <p>Si pulsa <b class="btn">Salir</b> aparece una pregunta con dos opciones, porque no siempre se
+  <p>Si pulsa <b class="btn">Salir</b> aparece una pregunta con tres opciones, porque no siempre se
   quiere lo mismo:</p>
   <ul>
     <li><b class="btn">Salir solo en este equipo</b> — cierra su sesión <b>aquí</b>. Si la tenía
     abierta en la tablet o en otro computador, <b>esas siguen funcionando</b>. Es lo que conviene
     cuando termina en el mostrador y deja su consulta abierta.</li>
-    <li><b class="btn">Cerrar todas mis sesiones</b> — cierra su sesión <b>en todas partes</b>.
-    Es la opción que viene marcada, y la que hay que usar si sospecha que alguien más pudo quedar
-    dentro con su cuenta.</li>
+    <li><b class="btn">Cerrar todas mis sesiones</b> — cierra su sesión <b>en todas partes</b>, también
+    aquí: cada equipo le pedirá iniciar sesión en su próxima acción. Es la que hay que usar si sospecha
+    que alguien más pudo quedar dentro con su cuenta.</li>
+    <li><b class="btn">Bloquear pantalla</b> — no cierra nada: tapa la pantalla y pide su contraseña para
+    seguir, sin perder lo escrito. Es para cuando se aleja un momento.</li>
   </ul>
-  <p>Y <b class="btn">Cancelar</b> no cierra nada: vuelve a donde estaba.</p>
+  <p>La opción que viene marcada es <b class="btn">Salir solo en este equipo</b>, la menos drástica: un Enter
+  apresurado no cierra sus sesiones de los demás equipos. Y <b class="btn">Cancelar</b> no cierra nada: vuelve
+  a donde estaba.</p>
 </div>
 
 <figure>
@@ -470,8 +474,9 @@ ya está, no lo cree otra vez — un paciente duplicado parte su historia en dos
   <b class="campo">Apellidos</b> y <b class="campo">Documento</b>. Si marca
   <b class="campo">Registrar nombres y apellidos por separado</b>, escribe primer y segundo nombre
   y primer y segundo apellido, y «Nombres» y «Apellidos» se forman solos: es como los pide el RDA.</li>
-  <li>Ponga la <b class="campo">Fecha de nacimiento</b>. El sistema calcula la edad solo y la
-  muestra debajo del campo — no hay que escribirla.</li>
+  <li>Ponga la <b class="campo">Fecha de nacimiento</b> si la conoce: no es obligatoria, y la ficha se
+  guarda sin ella. Con ella, el sistema calcula la edad solo y la muestra debajo del campo — no hay que
+  escribirla. Sin ella, la edad no aparece y no se puede saber si el paciente es menor de edad.</li>
   <li>Complete teléfono, correo, dirección y EPS si los tiene. Se pueden añadir después.</li>
   <li>En <b>Datos demográficos</b> registre, si los conoce, el <b class="campo">Sexo biológico</b>,
   la <b class="campo">Nacionalidad</b> y el país y la zona de residencia; en Colombia, además el
@@ -675,10 +680,11 @@ hospitalarios</b>, <b>3. Medicación actual</b>, <b>4. Alergias</b> (se llenan c
   médicos implantados?» en «Sí» se habilita «¿Cuál?» (Ej. Marcapasos); si pasa a «No», «¿Cuál?» se borra.</li>
   <li><b>1. Sistémicos</b>: la pregunta general «¿Presenta o ha sido diagnosticado con enfermedad sistémica?» y una fila por cada grupo (hipertensión, diabetes, cardíacas,
   respiratorias, renales, hepáticas, endocrinas, neurológicas / convulsiones / síncope, autoinmunes / inmunológicas, infecciosas relevantes, oncológicos, óseas y
-  transmisión sexual), más «Otra enfermedad» (Sí o No, con «Especifique»).</li>
+  transmisión sexual), cada una con tres botones, <b>Sí</b>, <b>No</b> y <b>Desconoce</b>, que empiezan sin marcar; más «Otra enfermedad» (Sí o No, con
+  «Especifique»). «Desconoce» se guarda como una respuesta: no es lo mismo que dejar la fila sin diligenciar.</li>
   <li><b>2. Quirúrgicos y hospitalarios</b>: hospitalizaciones previas (con «motivo y fecha aproximada»), cirugías previas (con «cirugía y fecha aproximada»),
   complicaciones quirúrgicas y dispositivos médicos implantados.</li>
-  <li><b>3. Medicación actual</b>: «¿Actualmente toma medicamentos?» con una lista desplegable (Sin diligenciar, Sí, No); solo con «Sí» aparece la tabla de
+  <li><b>3. Medicación actual</b>: «¿Actualmente toma medicamentos?» con los botones Sí y No, que empiezan sin marcar; solo con «Sí» aparece la tabla de
   medicamento, dosis y frecuencia. <b>Esta lista es lo que el paciente refiere tomar</b>; las fórmulas que el consultorio emite se registran aparte (ver
   <a href="#formulas-ordenes">Fórmulas, órdenes de estudio y remisiones</a>).</li>
   <li><b>5. Hematológicos</b>: ¿sangra con facilidad?, trastorno de coagulación diagnosticado, anemia, hemofilia, trombocitopenia / otro trastorno (con «Especifique») y
@@ -3062,8 +3068,9 @@ desde la que se llega a todo lo demás del paciente.</p>
   <li><b>Caja del día</b> — los cobros de hoy y el <b>cierre de caja</b>. Con la caja de hoy ya cerrada, un cobro nuevo entra en la caja de mañana.</li>
   <li><b>Por cobrar</b> — los cargos con saldo, con su botón <b>Cobrar</b>. Si el cargo viene de un presupuesto con descuento, el saldo ya lo
   resta (<b>«ya descontado»</b>); el descuento aparece en <b>Movimientos</b> como una fila aparte que <b>no se cobra, no se edita ni se anula</b>.</li>
-  <li><b>Movimientos</b> — todo, filtrable por cobros, cargos, egresos y anulados. Nada se borra:
-  se <b>anula</b> con motivo.</li>
+  <li><b>Movimientos</b> — todo, filtrable por cobros, cargos, egresos y anulados. En <b>Todos</b> salen
+  primero los cargos, descuentos y egresos, y debajo, en su propia tabla, los <b>Cobros</b> (tienen otras
+  columnas: medio de pago y quién lo registró). Nada se borra: se <b>anula</b> con motivo.</li>
   <li><b>Registrar egreso</b> — solo Administración y Odontología.</li>
 </ul>
 <div class="caja nota">
