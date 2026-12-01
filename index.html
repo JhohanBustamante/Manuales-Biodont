@@ -2,21 +2,173 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Manual de Biodont</title>
-<meta http-equiv="refresh" content="0; url=Manual-Biodont.html">
-<link rel="canonical" href="Manual-Biodont.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manuales de Biodont</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%A6%B7%3C/text%3E%3C/svg%3E">
 <style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-       background:#f6f8f7;color:#16241f;
-       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-  .caja{text-align:center;padding:32px}
-  a{color:#1f6a4d;font-weight:600}
+:root{
+  --verde:#1f6a4d; --verde-claro:#e8f2ee; --verde-borde:#c5ddd3;
+  --tinta:#16241f; --gris:#5b6b66; --linea:#dbe4e1; --fondo:#f6f8f7;
+  --aviso:#fff8e6; --aviso-borde:#e8c96a;
+  --alto:#fdecec; --alto-borde:#e0a0a0;
+  --ok:#eaf5ef; --ok-borde:#9dc9b2;
+  --ancho-nav:290px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);color:var(--tinta);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+
+/* ── Navegación lateral ─────────────────────────────────────── */
+#nav{position:fixed;top:0;left:0;width:var(--ancho-nav);height:100vh;overflow-y:auto;
+  background:#fff;border-right:1px solid var(--linea);padding:22px 0 60px}
+#nav .marca{padding:0 22px 16px;border-bottom:1px solid var(--linea);margin-bottom:14px}
+#nav .marca b{display:block;font-size:19px;color:var(--verde);letter-spacing:.5px}
+#nav .marca span{font-size:12.5px;color:var(--gris)}
+#nav a.a-portada{font-size:13.5px;margin:-6px 0 12px}
+#buscador{width:calc(100% - 44px);margin:0 22px 16px;padding:9px 12px;font-size:14px;
+  border:1px solid var(--linea);border-radius:8px;background:var(--fondo)}
+#buscador:focus{outline:2px solid var(--verde);outline-offset:-1px;background:#fff}
+#nav .grupo{padding:14px 22px 6px;font-size:11.5px;font-weight:700;letter-spacing:.9px;
+  text-transform:uppercase;color:var(--gris)}
+#nav a{display:block;padding:7px 22px;color:var(--tinta);text-decoration:none;font-size:14.5px;
+  border-left:3px solid transparent}
+#nav a:hover{background:var(--verde-claro)}
+#nav a.activo{background:var(--verde-claro);border-left-color:var(--verde);font-weight:600;color:var(--verde)}
+#nav a.oculto{display:none}
+#sinResultados{display:none;padding:10px 22px;font-size:13.5px;color:var(--gris);font-style:italic}
+
+/* ── Contenido ──────────────────────────────────────────────── */
+main{margin-left:var(--ancho-nav);padding:44px 52px 120px;max-width:960px}
+h1{font-size:33px;line-height:1.25;margin:0 0 6px;letter-spacing:-.4px}
+h2{font-size:25px;margin:56px 0 4px;padding-top:16px;border-top:2px solid var(--verde);
+  color:var(--verde);letter-spacing:-.3px}
+h2:first-of-type{margin-top:34px}
+h3{font-size:19px;margin:34px 0 10px}
+h4{font-size:16px;margin:22px 0 8px;color:var(--gris);text-transform:uppercase;letter-spacing:.6px}
+p{margin:12px 0}
+.sub{color:var(--gris);font-size:15.5px;margin-top:0}
+ol,ul{padding-left:22px}
+ol li,ul li{margin:9px 0}
+code{background:#eef2f0;padding:2px 6px;border-radius:5px;font-size:13.5px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+b.btn{display:inline-block;background:var(--verde);color:#fff;padding:2px 9px;border-radius:6px;
+  font-size:13.5px;font-weight:600;white-space:nowrap}
+b.campo{background:#eef2f0;border:1px solid var(--linea);padding:1px 7px;border-radius:5px;
+  font-weight:600;font-size:14px}
+
+figure{margin:20px 0 26px}
+figure img{width:100%;border:1px solid var(--linea);border-radius:10px;display:block;
+  box-shadow:0 2px 10px rgba(0,0,0,.06)}
+figure.estrecha img{width:auto;max-width:100%}
+figure.celular img{width:330px;max-width:100%}
+figcaption{font-size:13.5px;color:var(--gris);margin-top:8px;font-style:italic}
+
+/* Diagramas. Un SVG que se escala con la columna deja el texto por debajo de lo
+   legible en pantallas estrechas: se le pone suelo y se deja que scrollee dentro
+   de su propia caja, en vez de encoger hasta no leerse. */
+figure.diagrama{overflow-x:auto;margin:18px 0 22px}
+figure.diagrama svg{display:block;min-width:660px}
+@media print{ figure.diagrama{overflow:visible} figure.diagrama svg{min-width:0} }
+
+.caja{border-left:4px solid;padding:13px 17px;border-radius:0 8px 8px 0;margin:18px 0;font-size:15px}
+.caja p:first-child{margin-top:0}
+.caja p:last-child{margin-bottom:0}
+.aviso{background:var(--aviso);border-color:var(--aviso-borde)}
+.alto{background:var(--alto);border-color:var(--alto-borde)}
+.ok{background:var(--ok);border-color:var(--ok-borde)}
+.nota{background:#fff;border-color:var(--linea)}
+.caja .et{font-weight:700;display:block;margin-bottom:3px;font-size:14px;letter-spacing:.3px}
+
+table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14.5px}
+th,td{border:1px solid var(--linea);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--verde-claro);font-weight:600}
+tbody tr:nth-child(even){background:#fbfcfc}
+.tabla-scroll{overflow-x:auto}
+
+.pasos{counter-reset:paso;list-style:none;padding-left:0}
+.pasos>li{counter-increment:paso;position:relative;padding-left:44px;margin:16px 0}
+.pasos>li::before{content:counter(paso);position:absolute;left:0;top:-1px;width:29px;height:29px;
+  background:var(--verde);color:#fff;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-weight:700;font-size:14.5px}
+
+.rol{display:inline-block;font-size:12.5px;padding:2px 9px;border-radius:20px;font-weight:600;
+  border:1px solid;margin-right:5px}
+.r-odo{background:#eaf3ff;border-color:#9dc0e8;color:#1a4d80}
+.r-aux{background:#f3eeff;border-color:#c0aee8;color:#4a2d80}
+.r-rec{background:#fff3e6;border-color:#e8c08a;color:#8a5216}
+.r-adm{background:#eef0ef;border-color:#c2cac7;color:#404846}
+
+.quien{font-size:14px;color:var(--gris);margin:0 0 14px;padding:7px 12px;background:#fff;
+  border:1px solid var(--linea);border-radius:8px;display:inline-block}
+
+hr{border:none;border-top:1px solid var(--linea);margin:44px 0}
+footer{margin-left:var(--ancho-nav);padding:26px 52px 60px;color:var(--gris);font-size:13.5px;
+  border-top:1px solid var(--linea)}
+
+@media (max-width:900px){
+  #nav{position:static;width:auto;height:auto;border-right:none;border-bottom:1px solid var(--linea)}
+  main,footer{margin-left:0;padding:26px 20px 70px}
+}
+.boton-imprimir{font:inherit;font-size:14px;padding:8px 14px;border:1px solid var(--verde);
+  border-radius:6px;background:#fff;color:var(--verde);cursor:pointer}
+table.constancia td{height:42px}
+.pie-guia{font-size:13px;color:var(--gris)}
+/* Imprimir solo la guía (botón «Imprimir esta guía…»): el resto del manual se oculta. */
+@media print{
+  body.solo-guia main > :not(.guia), body.solo-guia footer{display:none}
+  body.solo-guia .boton-imprimir{display:none}
+}
+@media print{
+  #nav{display:none} main,footer{margin-left:0;max-width:none}
+  h2{page-break-after:avoid} figure{page-break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+<style>
+.portada{max-width:860px;margin:0 auto;padding:48px 20px 80px}
+.tarjetas{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:28px 0}
+@media (max-width:640px){.tarjetas{grid-template-columns:1fr}}
+.tarjeta{display:flex;flex-direction:column;gap:8px;padding:20px 22px;background:#fff;border:1px solid var(--linea);
+  border-radius:12px;text-decoration:none;color:var(--tinta)}
+.tarjeta:hover,.tarjeta:focus{border-color:var(--verde);outline:2px solid var(--verde-claro)}
+.tarjeta b{font-size:20px;color:var(--verde)}
+.tarjeta span{font-size:15px;line-height:1.5}
+.tarjeta small{color:var(--gris);font-size:13px;margin-top:auto}
+.completo{display:block;padding:16px 22px;border:1px dashed var(--verde-borde);border-radius:12px;background:var(--verde-claro);
+  color:var(--tinta);text-decoration:none}
+.completo b{color:var(--verde)}
+.completo:hover,.completo:focus{border-style:solid;border-color:var(--verde)}
 </style>
 </head>
 <body>
-  <div class="caja">
-    <p>Abriendo el manual de Biodont…</p>
-    <p>Si no se abre solo, <a href="Manual-Biodont.html">pulse aquí</a>.</p>
-  </div>
+<main class="portada">
+<h1>Manuales de Biodont</h1>
+<p class="sub">Elija el manual de su rol. Cada uno trae lo que ese rol hace en el sistema, más lo que es común a todo el equipo.</p>
+<div class="tarjetas">
+  <a class="tarjeta" href="manual-odontologo.html">
+    <b>Odontólogo</b>
+    <span>Atender y firmar, historia clínica, odontograma y plan, periodontograma, fórmulas, órdenes y remisiones, presupuesto y cobro.</span>
+    <small>27 guías · unas 31 mil palabras</small>
+  </a>
+  <a class="tarjeta" href="manual-auxiliar.html">
+    <b>Auxiliar</b>
+    <span>Agenda, apoyo en la atención (examen, evolución, odontograma, periodontograma), documentos del paciente y caja.</span>
+    <small>23 guías · unas 27 mil palabras</small>
+  </a>
+  <a class="tarjeta" href="manual-recepcion.html">
+    <b>Recepción</b>
+    <span>Registrar pacientes, agendar, cotizar y presupuestar, cobrar y cerrar la caja, autorizaciones y solicitudes de datos.</span>
+    <small>20 guías · unas 13 mil palabras</small>
+  </a>
+  <a class="tarjeta" href="manual-administracion.html">
+    <b>Administración</b>
+    <span>Puesta en marcha, usuarios y PIN, tarifario, caja y egresos, datos personales, incidentes, respaldo, RIPS y cierre.</span>
+    <small>26 guías · unas 19 mil palabras</small>
+  </a>
+</div>
+<a class="completo" href="Manual-Biodont.html"><b>Manual completo</b> — todos los roles, para quien coordina el consultorio o quiere ver cómo trabaja el resto del equipo.</a>
+<p class="sub" style="margin-top:28px">Revisado el 2026-11-29 con la versión de la pantalla <code>main-6ANQQ5HO</code>, con los cambios del 2026-11-30 (<code>main-DRZUMSEQ</code>) ya incorporados. Si la versión de su pantalla es otra, puede haber diferencias.</p>
+</main>
 </body>
 </html>

@@ -1,65 +1,60 @@
-# Manual de Biodont
+# Manuales de Biodont
 
-Manual de uso del sistema odontológico **Biodont**, para el personal del consultorio:
-odontólogos, auxiliares, recepción y administración.
+Manuales de uso del sistema odontológico **Biodont**, para el personal del consultorio.
+Hay **uno por rol** y uno **completo**:
+
+| Manual | Para quién |
+|---|---|
+| `manual-odontologo.html` | Odontólogo: atender y firmar, historia clínica, odontograma y plan, periodontograma, fórmulas, órdenes y remisiones, presupuesto y cobro |
+| `manual-auxiliar.html` | Auxiliar: agenda, apoyo en la atención, documentos del paciente y caja |
+| `manual-recepcion.html` | Recepción: registrar pacientes, agendar, cotizar y presupuestar, cobrar y cerrar la caja, autorizaciones y solicitudes de datos |
+| `manual-administracion.html` | Administración: puesta en marcha, usuarios y PIN, tarifario, caja y egresos, datos personales, incidentes, respaldo, RIPS y cierre |
+| `Manual-Biodont.html` | Completo: los cuatro roles, para quien coordina el consultorio |
+
+Cada manual por rol trae lo que ese rol hace y lo que es común a todo el equipo (entrar, cuidar los datos, qué
+significa cada estado, qué hacer si algo no funciona). Lo de otros roles lo enlaza al manual completo.
 
 ---
 
-## 📖 Cómo abrir el manual
+## 📖 Cómo abrirlo
 
-El manual es una página web que funciona **sin internet**, en cualquier computador.
+**En línea:** <https://jhohanbustamante.github.io/Manuales-Biodont/> — la portada pregunta el rol.
 
-> ⚠️ Si hace clic en `Manual-Biodont.html` aquí en GitHub verá el código, no el manual.
-> Para leerlo hay que descargarlo primero. Son tres pasos:
+**Sin internet**, en cualquier computador:
+
+> ⚠️ Si hace clic en un `.html` aquí en GitHub verá el código, no el manual. Para leerlo sin internet hay que
+> descargarlo primero.
 
 1. Pulse el botón verde **`< > Code`** arriba a la derecha y elija **`Download ZIP`**.
 2. Descomprima el archivo que se descarga (doble clic sobre él).
-3. Dentro de la carpeta, doble clic en **`Manual-Biodont.html`**. Se abre en su navegador.
+3. Dentro de la carpeta, doble clic en **`index.html`** y elija su rol (o abra directamente el manual de su rol).
 
-Deje la carpeta completa junta: el manual usa las imágenes de `capturas/`, y si se separa el
-archivo del resto las capturas no se ven.
+Deje la carpeta completa junta: los manuales usan las imágenes de `capturas/`, y si se separa un archivo del resto
+las capturas no se ven.
 
 ### Para tenerlo en PDF
 
-Ábralo y use **Imprimir → Guardar como PDF**. El índice lateral se oculta solo al imprimir.
+Abra el manual de su rol y use **Imprimir → Guardar como PDF**. El índice lateral se oculta solo al imprimir.
 
 ---
 
-## Qué contiene
+## Cómo está organizado cada manual
 
-El manual está en dos partes:
+**Parte 1 — Cómo se hace.** Guías por tarea, de principio a fin: llega un paciente, se le atiende, se le cobra.
 
-**Parte 1 — Cómo se hace.** Guías por tarea, de principio a fin:
+**Parte 2 — Referencia.** Para consultar algo suelto: pantalla por pantalla, qué puede hacer cada rol, qué significa
+cada estado, qué hacer si algo no funciona, glosario y un recorrido de práctica.
 
-- Llega un paciente nuevo
-- Agendar y reprogramar una cita
-- Abrir y llenar la historia clínica
-- Registrar una alergia
-- Atender y firmar la atención
-- Marcar el odontograma
-- Cotizar a quien todavía no es paciente
-- Presupuesto y aceptación
-- Cobrar y cerrar la caja
-- Documentos que firma el paciente
-- Ver quién entró a qué
-- Respaldar la información
-
-**Parte 2 — Referencia.** Para consultar algo suelto: pantalla por pantalla, qué puede hacer
-cada rol, qué significa cada estado, qué hacer si algo no funciona, glosario, y un recorrido de
-práctica de once pasos para aprender sin miedo a equivocarse.
-
-Tiene **buscador** en la barra lateral: escriba una palabra y filtra las secciones que hablan
-de eso, no solo las que la llevan en el título.
+Tiene **buscador** en la barra lateral: filtra las secciones que hablan de una palabra, no solo las que la llevan en el
+título.
 
 ---
 
 ## Sobre las capturas
 
-Todas las imágenes son del sistema real, tomadas sobre una **base de datos de ejemplo**.
-
-**Los pacientes que aparecen son ficticios** — María Rodríguez, Andrea Salazar, Isabela
-Quintero y los demás no existen: los genera el juego de datos de demostración que trae el
-sistema para poder practicar. Ninguna captura contiene información de una persona real.
+Todas las imágenes son del sistema real, tomadas sobre una **base de datos de ejemplo**. **Los pacientes que aparecen
+son ficticios**: los genera el juego de datos de demostración del sistema. Ninguna captura contiene información de una
+persona real.
 
 ---
 
@@ -67,10 +62,9 @@ sistema para poder practicar. Ninguna captura contiene información de una perso
 
 | Archivo | Qué es |
 |---|---|
-| `Manual-Biodont.html` | El manual |
-| `capturas/` | Las 23 imágenes que usa |
-| `MANTENIMIENTO.md` | Cómo se hizo y cómo actualizarlo (documento técnico) |
+| `index.html` | La portada: elegir el manual por rol |
+| `manual-*.html` | Los cuatro manuales por rol |
+| `Manual-Biodont.html` | El manual completo |
+| `capturas/` | Las imágenes que usan todos |
 
----
-
-*Manual versión 1.0 · septiembre de 2026*
+Cada manual dice al principio con qué versión del sistema se revisó.

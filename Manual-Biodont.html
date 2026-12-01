@@ -25,6 +25,7 @@ body{margin:0;background:var(--fondo);color:var(--tinta);
 #nav .marca{padding:0 22px 16px;border-bottom:1px solid var(--linea);margin-bottom:14px}
 #nav .marca b{display:block;font-size:19px;color:var(--verde);letter-spacing:.5px}
 #nav .marca span{font-size:12.5px;color:var(--gris)}
+#nav a.a-portada{font-size:13.5px;margin:-6px 0 12px}
 #buscador{width:calc(100% - 44px);margin:0 22px 16px;padding:9px 12px;font-size:14px;
   border:1px solid var(--linea);border-radius:8px;background:var(--fondo)}
 #buscador:focus{outline:2px solid var(--verde);outline-offset:-1px;background:#fff}
@@ -128,6 +129,7 @@ table.constancia td{height:42px}
 <body>
 <nav id="nav">
   <div class="marca"><b>BIODONT</b><span>Manual de uso del consultorio</span></div>
+  <a class="a-portada" href="index.html">← Manuales por rol</a>
   <input id="buscador" type="search" placeholder="Buscar en el manual…" autocomplete="off">
   <div id="sinResultados">No hay secciones con esa palabra.</div>
 
@@ -174,8 +176,8 @@ table.constancia td{height:42px}
 
 <h1>Manual de Biodont</h1>
 <p class="sub">Sistema de gestión para consultorio odontológico · Versión 1.0</p>
-<p class="sub" id="build-manual">Describe Biodont con el servidor <code>0a2cce7</code> y las pantallas <code>8b5c2a6</code> (versión de la pantalla <code>main-6RF6ECQT</code>) · revisado el 2026-11-24 · revisado el 2026-11-27 (paquete DOC3).</p>
-<!-- Detalle técnico: servidor (backend) c12450a7, pantallas (front odontograma) 019bb75, bundle main-6ANQQ5HO (master tras la tercera ventana del 2026-11-29); validado el 2026-11-29. Si la versión de su pantalla es otra, este manual puede no coincidir. -->
+<p class="sub" id="build-manual">Revisado el 2026-11-29 con la versión de la pantalla <code>main-6ANQQ5HO</code>, con los cambios del 2026-11-30 (<code>main-DRZUMSEQ</code>) ya incorporados. Si la versión de su pantalla es otra, puede haber diferencias.</p>
+<!-- Detalle técnico: validado el 2026-11-29 con servidor (backend) c12450a7, pantallas (front odontograma) 019bb75, bundle main-6ANQQ5HO; el 2026-11-30 se corrigió el texto para main-DRZUMSEQ (backend 512fb3d7, front 11e3f3c) sin re-medir en pantalla. Ver LEEME.md y HISTORIAL-VALIDACIONES.md. -->
 
 <div class="caja nota">
   <span class="et">Cómo está organizado</span>
@@ -183,11 +185,13 @@ table.constancia td{height:42px}
   cobra. Cada guía se sigue de principio a fin, aunque pase por varias pantallas.</p>
   <p>La <b>Parte 2</b> es para consultar algo suelto: qué hace un botón, qué significa un estado,
   qué puede hacer cada rol.</p>
+  <p class="solo-completo">Este es el <b>manual completo</b>, con los cuatro roles. Cada rol tiene además <a href="index.html">su propio
+  manual</a>, con solo lo que le toca y lo común a todo el equipo.</p>
   <p>Las capturas son del sistema real con datos de ejemplo. Los nombres de pacientes y del equipo
   que verá aquí (Carlos García, María Rodríguez, Valentina Ospina…) son ficticios.</p>
 </div>
 
-<h2 id="que-es">Qué es Biodont</h2>
+<h2 id="que-es" data-roles="odo aux rec adm">Qué es Biodont</h2>
 
 <p>Biodont guarda la información clínica y administrativa del consultorio: los pacientes, sus
 citas, su historia clínica, el odontograma, los presupuestos y el dinero.</p>
@@ -207,7 +211,7 @@ como se comporta:</p>
   que exige la norma sobre historia clínica.</li>
 </ul>
 
-<h2 id="entrar">Entrar al sistema</h2>
+<h2 id="entrar" data-roles="odo aux rec adm">Entrar al sistema</h2>
 
 <figure>
   <img src="capturas/01-login.png" alt="Pantalla de inicio de sesión de Biodont">
@@ -302,7 +306,7 @@ y después el sistema lo lleva a Mi perfil para que vea cuántos le quedan.</p>
   administrador, lo hace el proveedor del sistema, después de comprobar quién lo pide.</p>
 </div>
 
-<h2 id="puesta-en-marcha">Puesta en marcha</h2>
+<h2 id="puesta-en-marcha" data-roles="odo adm">Puesta en marcha</h2>
 <p class="sub">Lo que hay que hacer <b>una sola vez</b>, el primer día, antes de atender pacientes.</p>
 <p class="quien"><span class="rol r-adm">Administración</span> hace los pasos 1 a 4 · el <span class="rol r-odo">responsable clínico</span> hace el 5 · cada profesional hace el 6</p>
 
@@ -369,7 +373,7 @@ y después el sistema lo lleva a Mi perfil para que vea cuántos le quedan.</p>
   consultorio. Los procedimientos propios del consultorio se crean aquí también.</figcaption>
 </figure>
 
-<h3 id="pin">El PIN de firma</h3>
+<h3 id="pin" data-roles="odo adm">El PIN de firma</h3>
 
 <p>El PIN es la credencial del <b>acto de firmar</b>, y es distinto de la contraseña con la que
 entra al sistema. Son dos cosas separadas a propósito: si la contraseña sirviera para firmar,
@@ -406,7 +410,7 @@ firmar y estar dentro del sistema serían lo mismo, y la firma no probaría nada
   <b>más abajo</b>, sin llegar a verse aquí, están el PIN de firma y su firma o sello.</figcaption>
 </figure>
 <hr>
-<h2 id="ver-mejor">Ver mejor la pantalla</h2>
+<h2 id="ver-mejor" data-roles="odo aux rec adm">Ver mejor la pantalla</h2>
 <p class="quien"><span class="rol r-adm">Administrador</span> <span class="rol r-odo">Odontólogo</span> <span class="rol r-aux">Auxiliar</span> <span class="rol r-rec">Recepción</span></p>
 
 <p>Si le cuesta leer la pantalla, o trabaja con poca luz, o el reflejo le molesta, hay tres
@@ -456,7 +460,7 @@ los cambios. En el <b>buscador de pacientes</b> de arriba, <b>Enter</b> abre la 
   la interfaz aparece como usted la dejó.</p>
 </div>
 
-<h2 id="paciente-nuevo">Llega un paciente nuevo</h2>
+<h2 id="paciente-nuevo" data-roles="odo aux rec adm">Llega un paciente nuevo</h2>
 <p class="quien"><span class="rol r-rec">Recepción</span> <span class="rol r-aux">Auxiliar</span> <span class="rol r-odo">Odontólogo</span> <span class="rol r-adm">Administración</span></p>
 
 <p>Antes de registrar a nadie, <b>búsquelo</b>: escriba su documento en el buscador de arriba. Si
@@ -502,7 +506,7 @@ ya está, no lo cree otra vez — un paciente duplicado parte su historia en dos
   <p>Escribir «Penicilina» aquí <b>no</b> alerta a nadie.</p>
 </div>
 
-<h3>Pertenencia étnica y discapacidad</h3>
+<h3 data-roles="odo aux">Pertenencia étnica y discapacidad</h3>
 <p class="quien"><span class="rol r-odo">Odontólogo</span> <span class="rol r-aux">Auxiliar</span> — Recepción y Administración <b>no</b> los ven</p>
 <p>Son datos <b>sensibles</b> que pide la Resolución 866, y el sistema los trata como dato clínico:
 solo los ven y los escriben el odontólogo y el auxiliar, en <b class="btn">Editar</b> de la ficha.
@@ -525,7 +529,7 @@ Responder es <b>voluntario</b> y no cambia la atención.</p>
 </div>
 
 <hr>
-<h2 id="buscar-paciente">Buscar un paciente para agendar o cobrar</h2>
+<h2 id="buscar-paciente" data-roles="odo aux rec adm">Buscar un paciente para agendar o cobrar</h2>
 <p class="quien"><span class="rol r-rec">Recepción</span> <span class="rol r-aux">Auxiliar</span> <span class="rol r-odo">Odontólogo</span> <span class="rol r-adm">Administración</span></p>
 
 <p>En cuatro sitios hay que elegir un paciente: el <b>buscador de la barra superior</b>, la
@@ -560,7 +564,7 @@ formulario, y <b>Escape</b> cierra la lista sin elegir.</p>
 </div>
 
 <hr>
-<h2 id="agendar">Agendar y reprogramar una cita</h2>
+<h2 id="agendar" data-roles="odo aux rec adm">Agendar y reprogramar una cita</h2>
 <p class="quien"><span class="rol r-rec">Recepción</span> <span class="rol r-aux">Auxiliar</span> <span class="rol r-odo">Odontólogo</span> <span class="rol r-adm">Administración</span></p>
 
 <figure>
@@ -624,7 +628,7 @@ Inicio, en <b>Controles por agendar</b>, <b class="btn">Recordar por WhatsApp</b
 </div>
 
 <hr>
-<h2 id="historia">Abrir y llenar la historia clínica</h2>
+<h2 id="historia" data-roles="odo aux adm">Abrir y llenar la historia clínica</h2>
 <p class="quien"><span class="rol r-odo">Odontólogo</span> abre, llena y guarda · <span class="rol r-aux">Auxiliar</span> guarda el motivo y los antecedentes de una historia ya abierta, no los datos personales · <span class="rol r-adm">Administración</span> la ve sin el detalle clínico</p>
 
 <p>La historia clínica es <b>una sola por paciente</b> y se va completando con el tiempo. No se
@@ -748,7 +752,7 @@ hospitalarios</b>, <b>3. Medicación actual</b>, <b>4. Alergias</b> (se llenan c
 </div>
 
 <hr>
-<h2 id="alergias">Registrar una alergia</h2>
+<h2 id="alergias" data-roles="odo aux">Registrar una alergia</h2>
 <p class="quien"><span class="rol r-odo">Odontólogo</span> <span class="rol r-aux">Auxiliar</span></p>
 
 <p>Esta es la vía que hace saltar el aviso al diagnosticar y al recetar. Está dentro de la
@@ -822,7 +826,7 @@ cuándo, y al borrar y recrear esos dos datos cambian.</p>
   firmada no se reescribe. Registre la corrección como una alergia nueva.</p>
 </div>
 <hr>
-<h2 id="atender">Atender y firmar la atención</h2>
+<h2 id="atender" data-roles="odo aux">Atender y firmar la atención</h2>
 <p class="quien"><span class="rol r-odo">Odontólogo</span> crea, revisa, firma y cierra · <span class="rol r-aux">Auxiliar</span> registra lo que le corresponde, <b>no</b> revisa, ni firma ni cierra</p>
 
 <p>La <b>atención</b> es lo que ocurre en una visita. La historia clínica es una sola y permanente;
@@ -916,7 +920,7 @@ remisiones</b>, <b>Archivos</b> y <b>Constancias y correcciones</b>.</p>
   <b>Confirmar</b>, y debajo el plan de tratamiento de la atención.</figcaption>
 </figure>
 
-<h3>El examen físico</h3>
+<h3 data-roles="odo aux">El examen físico</h3>
 <p class="quien"><span class="rol r-odo">Odontólogo</span> lo registra · <span class="rol r-aux">Auxiliar</span> solo lo lee, con alguna actuación habilitada</p>
 <p>En la pestaña <b>Consulta</b>, <b>Examen físico</b> recorre las estructuras extraorales,
 intraorales y de función. En cada una pulse <b class="btn">Normal</b> o <b class="btn">Alterado</b>
@@ -938,7 +942,7 @@ los marca solo el odontólogo.</p>
   ellos.</figcaption>
 </figure>
 
-<h3>Control de placa (O'Leary)</h3>
+<h3 data-roles="odo aux">Control de placa (O'Leary)</h3>
 <p class="quien"><span class="rol r-odo">Odontólogo</span> <span class="rol r-aux">Auxiliar</span></p>
 <ol class="pasos">
   <li>En <b>Control de placa</b>, pulse <b class="btn">+ Registrar</b> y elija la dentición. Los dientes que en el odontograma vigente
@@ -957,7 +961,7 @@ los marca solo el odontólogo.</p>
   examinables quedan fuera. El Odontograma muestra la serie, atención tras atención.</figcaption>
 </figure>
 
-<h3>Riesgo de caries y periodontal</h3>
+<h3 data-roles="odo aux">Riesgo de caries y periodontal</h3>
 <p class="quien"><span class="rol r-odo">Odontólogo</span> la registra · <span class="rol r-aux">Auxiliar</span> solo la lee, y solo si el responsable clínico le habilitó alguna actuación (<a href="#v-actuaciones">Actuaciones</a>)</p>
 <ol class="pasos">
   <li>En <b>Riesgo de caries y periodontal</b>, pulse <b class="btn">+ Registrar</b>.</li>
@@ -1016,7 +1020,8 @@ documento que se conserva quince años, eso no es lo mismo.</p>
   otro contenido; hay que revisarla de nuevo antes de firmar.</p>
 </div>
 
-<h3>Firmar</h3>
+<h3 data-roles="odo">Firmar</h3>
+<p class="quien"><span class="rol r-odo">Odontólogo</span> — solo el autor de la atención; el auxiliar la prepara, pero no la firma</p>
 <p>Firmar cierra el contenido: a partir de ahí <b>no se puede editar</b>, y el sistema guarda una
 huella —que incluye las evoluciones y el próximo control— para comprobar después que nadie lo
 alteró.</p>
@@ -1092,7 +1097,7 @@ responsable clínico (el odontólogo que Administración marcó como tal), aunqu
 </div>
 
 <hr>
-<h2 id="formulas-ordenes">Fórmulas, órdenes de estudio y remisiones</h2>
+<h2 id="formulas-ordenes" data-roles="odo aux">Fórmulas, órdenes de estudio y remisiones</h2>
 <p class="quien"><b>Fórmula:</b> <span class="rol r-odo">Odontólogo</span> — solo él · <b>Órdenes y remisiones:</b> <span class="rol r-odo">Odontólogo</span> <span class="rol r-aux">Auxiliar</span></p>
 
 <p>Tres documentos que el profesional entrega al paciente o a otro servicio. Ninguno se borra: se <b>anula</b> dejando
@@ -1201,7 +1206,7 @@ caracteres: la fórmula anulada se queda en la lista, marcada, con su motivo.</p
 
 <hr>
 
-<h2 id="odontograma">Marcar el odontograma</h2>
+<h2 id="odontograma" data-roles="odo aux">Marcar el odontograma</h2>
 <p class="quien"><span class="rol r-odo">Odontólogo</span> <span class="rol r-aux">Auxiliar</span></p>
 
 <p>El odontograma es <b>clínico</b>: cada cara del diente se registra con el código <b>ICDAS</b>
@@ -1742,7 +1747,7 @@ cirugía, el de la exodoncia. Una línea ya realizada muestra estos datos como t
   Al pulsarlo se crea una versión nueva en blanco en el formato clínico y la anterior queda intacta en el historial.</p>
 </div>
 <hr>
-<h2 id="periodontograma">Registrar el periodontograma</h2>
+<h2 id="periodontograma" data-roles="odo aux">Registrar el periodontograma</h2>
 <p class="quien"><span class="rol r-odo">Odontólogo</span> <span class="rol r-aux">Auxiliar</span></p>
 <p>El sondaje en seis sitios por diente, con recesión, sangrado, placa, supuración, movilidad y
 furcas, y el diagnóstico periodontal con la clasificación de 2017 de las sociedades americana y europea (AAP/EFP). Cada
@@ -1847,7 +1852,7 @@ clasifica: lo muestra con su cobertura, y lo que no se pudo calcular dice «no c
   <figcaption>Los indicadores de un examen con otro anterior: cada cifra dice sobre cuántos sitios o dientes se calculó.</figcaption>
 </figure>
 
-<h3 id="perio-diagnostico">El diagnóstico periodontal (clasificación de 2017)</h3>
+<h3 id="perio-diagnostico" data-roles="odo aux">El diagnóstico periodontal (clasificación de 2017)</h3>
 <p class="quien"><span class="rol r-odo">Odontólogo</span> lo establece, lo confirma y lo descarta · <span class="rol r-aux">Auxiliar</span> solo transcribe lo ya establecido</p>
 <p>Al final del examen está el cuadro <b>Diagnóstico periodontal</b>. El sistema <b>no clasifica ni decide</b>: todo lo elige el odontólogo con el
 examen a la vista, y lo que nadie dio queda en «no consta» o «sin evaluar», nunca como un «no». Lo que el sistema calcula se muestra al lado y ninguna cifra decide: en el cuadro, la <b>extensión
@@ -1952,7 +1957,7 @@ supuración se leen como siempre (sí o vacío): no tienen el estado «no».</p>
 
 <hr>
 
-<h2 id="cotizar">Cotizar a quien todavía no es paciente</h2>
+<h2 id="cotizar" data-roles="odo rec adm">Cotizar a quien todavía no es paciente</h2>
 <p class="quien"><span class="rol r-rec">Recepción</span> <span class="rol r-odo">Odontólogo</span> <span class="rol r-adm">Administración</span> — el auxiliar no entra aquí</p>
 
 <p>Alguien llama o entra a preguntar cuánto cuesta un blanqueamiento. Todavía no es paciente y
@@ -1997,7 +2002,7 @@ precios. Sigue apareciendo en el listado de cotizaciones, con la etiqueta <b>Con
 </div>
 
 <hr>
-<h2 id="presupuesto">Presupuesto y aceptación</h2>
+<h2 id="presupuesto" data-roles="odo rec adm">Presupuesto y aceptación</h2>
 <p class="quien"><span class="rol r-odo">Odontólogo</span> <span class="rol r-rec">Recepción</span> <span class="rol r-adm">Administración</span> — el auxiliar no entra aquí</p>
 
 <p>El presupuesto es lo que se le propone a un paciente ya registrado, procedimiento por
@@ -2027,7 +2032,7 @@ cuántos siguen sin firma del paciente.</p>
   <figcaption>La ventana de trabajo. Las líneas escritas a mano quedan marcadas como tales.</figcaption>
 </figure>
 
-<h3 id="llevar-del-plan">Llevar desde el plan del odontograma</h3>
+<h3 id="llevar-del-plan" data-roles="odo">Llevar desde el plan del odontograma</h3>
 <p class="quien"><span class="rol r-odo">Odontólogo</span></p>
 <p>Lo que ya está en el <a href="#odontograma">plan de tratamiento</a> no hay que volver a escribirlo: se lleva al presupuesto.</p>
 <ol class="pasos">
@@ -2056,7 +2061,8 @@ ortodoncia (Arcada inferior)». Si el plan tiene las dos arcadas, entran como do
   vuelve a leer la lista y hay que elegir de nuevo.</p>
 </div>
 
-<h3>Aceptar procedimiento por procedimiento</h3>
+<h3 data-roles="odo adm">Aceptar procedimiento por procedimiento</h3>
+<p class="quien"><span class="rol r-odo">Odontólogo</span> <span class="rol r-adm">Administración</span> — Recepción presenta el presupuesto, pero no acepta ni rechaza líneas</p>
 <p>El paciente casi nunca acepta el plan entero de una vez. Por eso cada línea tiene
 <b class="btn">Aceptar</b> y <b>No acepta</b>, y cuando quedan varias por decidir aparece
 <b class="btn">Aceptar todos</b>, que pide confirmar antes de crear los tratamientos.</p>
@@ -2142,7 +2148,7 @@ pregunta <i>«¿Quieres tenerlo repetido a propósito?»</i>: con <b class="btn"
 </div>
 
 <hr>
-<h2 id="cobrar">Cobrar y cerrar la caja</h2>
+<h2 id="cobrar" data-roles="odo aux rec adm">Cobrar y cerrar la caja</h2>
 <p class="quien"><span class="rol r-rec">Recepción</span> <span class="rol r-adm">Administración</span> <span class="rol r-odo">Odontólogo</span> <span class="rol r-aux">Auxiliar</span></p>
 
 <figure>
@@ -2272,7 +2278,7 @@ Tratamientos dice «cobrado de más» e Inicio la suma en <b>Cartera abierta</b>
 borrar: primero se devuelve o se abona.</p>
 
 <hr>
-<h2 id="firmar-docs">Documentos que firma el paciente</h2>
+<h2 id="firmar-docs" data-roles="odo aux rec adm">Documentos que firma el paciente</h2>
 <p class="quien">Los cuatro roles abren esta pantalla, pero cada uno puede hacer cosas distintas</p>
 
 <p>Son cuatro y están todos en la misma pantalla: abra el paciente y entre a <b>Documentos</b>.</p>
@@ -2372,7 +2378,7 @@ borrar: primero se devuelve o se abona.</p>
   <figcaption>Configuración del texto del consentimiento en Administración. La aprobación de cada texto va en la tarjeta «Textos legales» de «Documentos legales».</figcaption>
 </figure>
 <hr>
-<h2 id="accesos">Ver quién entró a qué</h2>
+<h2 id="accesos" data-roles="odo">Ver quién entró a qué</h2>
 <p class="quien"><span class="rol r-odo">Odontólogo responsable clínico</span> — nadie más</p>
 
 <p>La historia clínica es información reservada, y la norma exige poder saber quién la consultó.
@@ -2440,7 +2446,7 @@ no ahora—, porque el catálogo del auxiliar cambia con el tiempo.</p>
 </div>
 
 <hr>
-<h2 id="cuidar-datos">Cuidar los datos de los pacientes</h2>
+<h2 id="cuidar-datos" data-roles="odo aux rec adm">Cuidar los datos de los pacientes</h2>
 <p class="quien">Para: <span class="rol r-odo">Odontólogo</span> <span class="rol r-aux">Auxiliar</span> <span class="rol r-rec">Recepción</span> <span class="rol r-adm">Administración</span> — todo el equipo</p>
 
 <p>Biodont guarda datos de salud, y la ley los trata como <b>datos sensibles</b>: se usan para
@@ -2548,7 +2554,7 @@ documentos del consultorio.</p>
 <p class="pie-guia">Guía de protección de datos para el personal · versión del 6 de octubre de 2026.</p>
 <hr>
 
-<h2 id="derechos">Atender una solicitud sobre datos personales</h2>
+<h2 id="derechos" data-roles="rec adm">Atender una solicitud sobre datos personales</h2>
 <p class="quien"><span class="rol r-rec">Recepción</span> <span class="rol r-adm">Administración</span> radican y vinculan · <span class="rol r-adm">Administración</span> responde, prorroga y cierra</p>
 
 <p>Cualquier persona puede pedirle al consultorio que le diga qué datos suyos tiene, que los corrija o que los
@@ -2619,7 +2625,7 @@ radicada. Todas aparecen en la misma lista.</p>
 
 <hr>
 
-<h2 id="incidentes">Registrar un incidente de seguridad</h2>
+<h2 id="incidentes" data-roles="adm">Registrar un incidente de seguridad</h2>
 <p class="quien"><span class="rol r-adm">Administración</span></p>
 
 <p>Si algo dejó datos de pacientes donde no debían estar (ver <a href="#cuidar-datos">Cuidar los datos de los
@@ -2647,7 +2653,7 @@ hábiles corre desde ahí, y el plazo que muestra el sistema al registrar ya es 
 </figure>
 
 <hr>
-<h2 id="respaldo">Respaldar la información</h2>
+<h2 id="respaldo" data-roles="adm">Respaldar la información</h2>
 <p class="quien"><span class="rol r-adm">Administración</span></p>
 
 <p>Toda la información del consultorio vive en un solo sitio. Si ese disco falla y no hay respaldo, se
@@ -2695,7 +2701,7 @@ el servidor, por si hiciera falta recuperarla.</p>
 
 <hr>
 
-<h2 id="rips">El RIPS (Administración → RIPS)</h2>
+<h2 id="rips" data-roles="adm">El RIPS (Administración → RIPS)</h2>
 <p class="quien"><span class="rol r-adm">Administración</span> — nadie más</p>
 
 <p>El <b>RIPS</b> (Registro Individual de Prestación de Servicios de Salud) es el reporte que el Ministerio de Salud pide de
@@ -2843,7 +2849,7 @@ atención del reporte se corrigió después con una adenda, el detalle lo avisa 
 
 <hr>
 
-<h2 id="cierre">Si el consultorio cierra</h2>
+<h2 id="cierre" data-roles="adm">Si el consultorio cierra</h2>
 <p class="quien"><span class="rol r-adm">Administración</span> — nadie más</p>
 
 <p>Cuando el profesional decide dejar de prestar el servicio, la Resolución 839 de 2017 obliga a ofrecer a cada paciente
@@ -2878,9 +2884,9 @@ tiene), y se sigue conservando los 15 años.</p>
 <hr>
 <h1 id="ref-pantallas">Parte 2 · Referencia</h1>
 
-<h2 id="ref-mapas">Mapa de cada rol</h2>
+<h2 id="ref-mapas" data-roles="odo aux rec adm">Mapa de cada rol</h2>
 
-<p>Cada persona ve un sistema distinto. Estos cuatro mapas dicen, de un vistazo, a qué
+<p>Cada persona ve un sistema distinto. Estos mapas dicen, de un vistazo, a qué
 entradas del menú lateral llega cada rol y cuáles se le abren con un paciente abierto. Lo que no aparece
 en su mapa <b>no está oculto: no existe para esa persona</b> — el servidor lo rechaza aunque
 alguien escriba la dirección a mano. (Lo clínico y lo administrativo, sí; unas pocas lecturas de configuración, como el catálogo de Actuaciones, están abiertas a todos a propósito y no traen datos de pacientes.)</p>
@@ -2892,7 +2898,7 @@ alguien escriba la dirección a mano. (Lo clínico y lo administrativo, sí; una
   lo que sí cambia.</p>
 </div>
 
-<h3 id="mapa-odo">Odontólogo</h3>
+<h3 id="mapa-odo" data-roles="odo">Odontólogo</h3>
 <figure class="diagrama">
   <svg viewBox="0 0 800 256" role="img" aria-label="Mapa de navegación del rol Odontólogo: qué entradas ve en el menú lateral y cuáles se le abren con un paciente abierto." style="width:100%;height:auto"><defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--verde,#1f6a4d)"/></marker></defs><text x="16" y="26" font-size="11" font-weight="700" fill="var(--gris,#5b6b66)" letter-spacing="0.8">MENÚ LATERAL</text><rect x="16" y="38" width="65" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="48" y="58" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Inicio</text><rect x="90" y="38" width="85" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="132" y="58" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Pacientes</text><rect x="184" y="38" width="65" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="216" y="58" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Agenda</text><rect x="258" y="38" width="72" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="294" y="58" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Cartera</text><rect x="339" y="38" width="105" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="392" y="58" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Cotizaciones</text><rect x="453" y="38" width="164" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="535" y="58" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Registro de accesos *</text><rect x="626" y="38" width="111" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="682" y="58" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Actuaciones *</text><line x1="58" y1="78" x2="58" y2="108" stroke="var(--verde,#1f6a4d)" stroke-width="1.6" marker-end="url(#pa)"/><text x="70" y="98" font-size="11.5" fill="var(--gris,#5b6b66)">al abrir un paciente, se despliegan en <tspan font-weight="600">Pacientes</tspan></text><text x="16" y="126" font-size="11" font-weight="700" fill="var(--gris,#5b6b66)" letter-spacing="0.8">CON UN PACIENTE ABIERTO</text><rect x="16" y="138" width="72" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="52" y="158" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Resumen</text><rect x="97" y="138" width="78" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="136" y="158" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Atención</text><rect x="184" y="138" width="131" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="250" y="158" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Historia clínica</text><rect x="324" y="138" width="98" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="373" y="158" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Odontograma</text><rect x="431" y="138" width="124" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="493" y="158" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Periodontograma</text><rect x="564" y="138" width="105" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="616" y="158" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Tratamientos</text><rect x="678" y="138" width="98" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="727" y="158" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Presupuesto</text><rect x="16" y="181" width="157" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="94" y="202" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Cartera del paciente</text><rect x="182" y="181" width="150" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="257" y="202" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Imágenes y archivos</text><rect x="341" y="181" width="150" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="416" y="202" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Documentos firmados</text><line x1="16" y1="227" x2="784" y2="227" stroke="var(--linea,#dbe4e1)"/><text x="16" y="245" font-size="12" fill="var(--gris,#5b6b66)"><tspan font-weight="700" fill="var(--verde,#1f6a4d)">Fuera de su alcance:</tspan> Administración</text></svg>
   <figcaption>Es el único rol que firma y cierra una atención, y el único que receta.
@@ -2900,7 +2906,7 @@ alguien escriba la dirección a mano. (Lo clínico y lo administrativo, sí; una
   <b>responsable clínico</b>; a los demás odontólogos no les aparecen.</figcaption>
 </figure>
 
-<h3 id="mapa-aux">Auxiliar</h3>
+<h3 id="mapa-aux" data-roles="aux">Auxiliar</h3>
 <figure class="diagrama">
   <svg viewBox="0 0 800 256" role="img" aria-label="Mapa de navegación del rol Auxiliar: qué entradas ve en el menú lateral y cuáles se le abren con un paciente abierto." style="width:100%;height:auto"><defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--verde,#1f6a4d)"/></marker></defs><text x="16" y="26" font-size="11" font-weight="700" fill="var(--gris,#5b6b66)" letter-spacing="0.8">MENÚ LATERAL</text><rect x="16" y="38" width="65" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="48" y="58" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Inicio</text><rect x="90" y="38" width="85" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="132" y="58" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Pacientes</text><rect x="184" y="38" width="65" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="216" y="58" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Agenda</text><rect x="258" y="38" width="72" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="294" y="58" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Cartera</text><line x1="58" y1="78" x2="58" y2="108" stroke="var(--verde,#1f6a4d)" stroke-width="1.6" marker-end="url(#pa)"/><text x="70" y="98" font-size="11.5" fill="var(--gris,#5b6b66)">al abrir un paciente, se despliegan en <tspan font-weight="600">Pacientes</tspan></text><text x="16" y="126" font-size="11" font-weight="700" fill="var(--gris,#5b6b66)" letter-spacing="0.8">CON UN PACIENTE ABIERTO</text><rect x="16" y="138" width="72" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="52" y="158" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Resumen</text><rect x="97" y="138" width="78" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="136" y="158" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Atención</text><rect x="184" y="138" width="131" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="250" y="158" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Historia clínica</text><rect x="324" y="138" width="98" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="373" y="158" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Odontograma</text><rect x="431" y="138" width="124" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="493" y="158" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Periodontograma</text><rect x="564" y="138" width="105" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="616" y="158" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Tratamientos</text><rect x="16" y="181" width="157" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="94" y="202" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Cartera del paciente</text><rect x="182" y="181" width="150" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="257" y="202" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Imágenes y archivos</text><rect x="341" y="181" width="150" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="416" y="202" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Documentos firmados</text><line x1="16" y1="227" x2="784" y2="227" stroke="var(--linea,#dbe4e1)"/><text x="16" y="245" font-size="12" fill="var(--gris,#5b6b66)"><tspan font-weight="700" fill="var(--verde,#1f6a4d)">Fuera de su alcance:</tspan> Cotizaciones · Presupuesto · Administración · Registro de accesos · Actuaciones</text></svg>
   <figcaption>Entra a la atención y escribe el <b>motivo de consulta</b>, y en la historia clínica guarda
@@ -2910,7 +2916,7 @@ alguien escriba la dirección a mano. (Lo clínico y lo administrativo, sí; una
   <a href="#v-actuaciones">Actuaciones</a>.</figcaption>
 </figure>
 
-<h3 id="mapa-rec">Recepción</h3>
+<h3 id="mapa-rec" data-roles="rec">Recepción</h3>
 <figure class="diagrama">
   <svg viewBox="0 0 800 213" role="img" aria-label="Mapa de navegación del rol Recepción: qué entradas ve en el menú lateral y cuáles se le abren con un paciente abierto." style="width:100%;height:auto"><defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--verde,#1f6a4d)"/></marker></defs><text x="16" y="26" font-size="11" font-weight="700" fill="var(--gris,#5b6b66)" letter-spacing="0.8">MENÚ LATERAL</text><rect x="16" y="38" width="65" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="48" y="58" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Inicio</text><rect x="90" y="38" width="85" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="132" y="58" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Pacientes</text><rect x="184" y="38" width="65" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="216" y="58" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Agenda</text><rect x="258" y="38" width="72" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="294" y="58" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Cartera</text><rect x="339" y="38" width="105" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="392" y="58" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Cotizaciones</text><rect x="453" y="38" width="157" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="532" y="58" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Solicitudes de datos</text><line x1="58" y1="78" x2="58" y2="108" stroke="var(--verde,#1f6a4d)" stroke-width="1.6" marker-end="url(#pa)"/><text x="70" y="98" font-size="11.5" fill="var(--gris,#5b6b66)">al abrir un paciente, se despliegan en <tspan font-weight="600">Pacientes</tspan></text><text x="16" y="126" font-size="11" font-weight="700" fill="var(--gris,#5b6b66)" letter-spacing="0.8">CON UN PACIENTE ABIERTO</text><rect x="16" y="138" width="98" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="65" y="158" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Presupuesto</text><rect x="123" y="138" width="157" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="202" y="158" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Cartera del paciente</text><rect x="289" y="138" width="150" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="364" y="158" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Documentos firmados</text><line x1="16" y1="184" x2="784" y2="184" stroke="var(--linea,#dbe4e1)"/><text x="16" y="202" font-size="12" fill="var(--gris,#5b6b66)"><tspan font-weight="700" fill="var(--verde,#1f6a4d)">Fuera de su alcance:</tspan> Resumen · Atención · Historia clínica · Odontograma · Periodontograma · Tratamientos · Imágenes y archivos · Administración</text></svg>
   <figcaption>Agenda, cobra y recoge la autorización de datos. Dentro de la ficha solo llega a
@@ -2918,7 +2924,7 @@ alguien escriba la dirección a mano. (Lo clínico y lo administrativo, sí; una
   ni las observaciones clínicas: el sistema no se las envía.</figcaption>
 </figure>
 
-<h3 id="mapa-adm">Administración</h3>
+<h3 id="mapa-adm" data-roles="adm">Administración</h3>
 <figure class="diagrama">
   <svg viewBox="0 0 800 256" role="img" aria-label="Mapa de navegación del rol Administración: qué entradas ve en el menú lateral y cuáles se le abren con un paciente abierto." style="width:100%;height:auto"><defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--verde,#1f6a4d)"/></marker></defs><text x="16" y="26" font-size="11" font-weight="700" fill="var(--gris,#5b6b66)" letter-spacing="0.8">MENÚ LATERAL</text><rect x="16" y="38" width="65" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="48" y="58" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Inicio</text><rect x="90" y="38" width="85" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="132" y="58" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Pacientes</text><rect x="184" y="38" width="65" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="216" y="58" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Agenda</text><rect x="258" y="38" width="72" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="294" y="58" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Cartera</text><rect x="339" y="38" width="105" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="392" y="58" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Cotizaciones</text><rect x="453" y="38" width="118" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="512" y="58" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Administración</text><rect x="580" y="38" width="157" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="658" y="58" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Solicitudes de datos</text><rect x="16" y="81" width="92" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="62" y="102" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Incidentes</text><line x1="58" y1="121" x2="58" y2="151" stroke="var(--verde,#1f6a4d)" stroke-width="1.6" marker-end="url(#pa)"/><text x="70" y="141" font-size="11.5" fill="var(--gris,#5b6b66)">al abrir un paciente, se despliegan en <tspan font-weight="600">Pacientes</tspan></text><text x="16" y="169" font-size="11" font-weight="700" fill="var(--gris,#5b6b66)" letter-spacing="0.8">CON UN PACIENTE ABIERTO</text><rect x="16" y="181" width="72" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="52" y="202" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Resumen</text><rect x="97" y="181" width="131" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="162" y="202" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Historia clínica</text><rect x="237" y="181" width="105" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="290" y="202" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Tratamientos</text><rect x="351" y="181" width="98" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="400" y="202" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Presupuesto</text><rect x="458" y="181" width="157" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="536" y="202" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Cartera del paciente</text><rect x="624" y="181" width="150" height="32" rx="7" fill="var(--verde-claro,#e8f2ee)" stroke="var(--verde,#1f6a4d)" stroke-width="1.4"/><text x="699" y="202" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--verde,#1f6a4d)">Documentos firmados</text><line x1="16" y1="227" x2="784" y2="227" stroke="var(--linea,#dbe4e1)"/><text x="16" y="245" font-size="12" fill="var(--gris,#5b6b66)"><tspan font-weight="700" fill="var(--verde,#1f6a4d)">Fuera de su alcance:</tspan> Atención · Odontograma · Periodontograma · Imágenes y archivos · Fórmulas médicas · Evoluciones · Registro de accesos</text></svg>
   <figcaption>Gestiona el sistema: usuarios, precios, textos y respaldos. Abre la historia
@@ -2926,7 +2932,7 @@ alguien escriba la dirección a mano. (Lo clínico y lo administrativo, sí; una
   odontograma.</figcaption>
 </figure>
 
-<h2 id="ref-flujos">Cómo circula el trabajo</h2>
+<h2 id="ref-flujos" data-roles="odo aux rec adm">Cómo circula el trabajo</h2>
 
 <p>Dos recorridos que pasan por varias pantallas y por eso cuesta verlos completos usando el
 sistema: el de una atención y el del dinero.</p>
@@ -2958,12 +2964,12 @@ sistema: el de una atención y el del dinero.</p>
   mano, aparece al aceptar una línea del presupuesto, y con él su cargo pendiente en Cartera.</figcaption>
 </figure>
 
-<h2 id="ref-pantallas-lista">Pantalla por pantalla</h2>
+<h2 id="ref-pantallas-lista" data-roles="odo aux rec adm">Pantalla por pantalla</h2>
 
 <p>Qué es cada pantalla, qué se puede hacer en ella y quién entra. Las que están
 <b>en la barra superior</b> primero; después las <b>pestañas del paciente</b>.</p>
 
-<h3 id="v-inicio">Inicio</h3>
+<h3 id="v-inicio" data-roles="odo aux rec adm">Inicio</h3>
 <p class="quien">Entran: <span class="rol r-odo">Odontólogo</span> <span class="rol r-aux">Auxiliar</span> <span class="rol r-rec">Recepción</span> <span class="rol r-adm">Administración</span></p>
 <figure>
   <img src="capturas/02-escritorio.png" alt="Inicio de Recepción: saludo, cifras del día, tabla de citas de hoy, controles por agendar y caja y cartera">
@@ -3001,7 +3007,7 @@ rol no recibe no aparece (no se muestra como cero).</p>
   <figcaption>El Inicio de la odontóloga: el siguiente paciente con su alergia y la agenda de hoy con los huecos libres.</figcaption>
 </figure>
 
-<h3 id="v-pacientes">Pacientes</h3>
+<h3 id="v-pacientes" data-roles="odo aux rec adm">Pacientes</h3>
 <p class="quien">Entran: <span class="rol r-odo">Odontólogo</span> <span class="rol r-aux">Auxiliar</span> <span class="rol r-rec">Recepción</span> <span class="rol r-adm">Administración</span></p>
 <p>El listado de todo el consultorio y la puerta a la ficha de cada persona. Es la pantalla
 desde la que se llega a todo lo demás del paciente.</p>
@@ -3032,7 +3038,7 @@ desde la que se llega a todo lo demás del paciente.</p>
   <figcaption>El listado se pagina: abajo se indica en qué página está y cuántas hay.</figcaption>
 </figure>
 
-<h3 id="v-citas">Citas</h3>
+<h3 id="v-citas" data-roles="odo aux rec adm">Citas</h3>
 <p class="quien">Entran: <span class="rol r-odo">Odontólogo</span> <span class="rol r-aux">Auxiliar</span> <span class="rol r-rec">Recepción</span> <span class="rol r-adm">Administración</span></p>
 <p>La agenda del consultorio, en lista o en calendario mensual. El contador <b>Citas de hoy</b> no cuenta las canceladas: tiene su propia tarjeta, <b>Canceladas</b>.</p>
 <ul>
@@ -3058,7 +3064,7 @@ desde la que se llega a todo lo demás del paciente.</p>
   horario bloqueado, la cita no se guarda y la pantalla dice cuál de los dos está ocupado.</p>
 </div>
 
-<h3 id="v-cartera">Cartera</h3>
+<h3 id="v-cartera" data-roles="odo aux rec adm">Cartera</h3>
 <p class="quien">Entran: <span class="rol r-odo">Odontólogo</span> <span class="rol r-aux">Auxiliar</span> <span class="rol r-rec">Recepción</span> <span class="rol r-adm">Administración</span> — los dos últimos, sin el detalle clínico</p>
 <p>Todo el dinero del consultorio: lo que entra y lo que sale.</p>
 <ul>
@@ -3079,7 +3085,7 @@ desde la que se llega a todo lo demás del paciente.</p>
   concepto, el monto y el estado; no el diagnóstico.</p>
 </div>
 
-<h3 id="v-cotizaciones">Cotizaciones</h3>
+<h3 id="v-cotizaciones" data-roles="odo rec adm">Cotizaciones</h3>
 <p class="quien">Entran: <span class="rol r-odo">Odontólogo</span> <span class="rol r-rec">Recepción</span> <span class="rol r-adm">Administración</span> — el auxiliar <b>no</b></p>
 <p>Dar un precio a quien <b>todavía no es paciente</b>. No cuelga de ninguna ficha, y por eso
 tiene su propia entrada en la barra: no hay otra puerta por la que llegar.</p>
@@ -3097,7 +3103,7 @@ tiene su propia entrada en la barra: no hay otra puerta por la que llegar.</p>
   <p>No es lo mismo que <b>Vencida</b>: una cotización queda vencida cuando pasa su fecha de validez (la que se eligió al crearla). Una vencida <b>no se convierte</b> en presupuesto sin antes pulsar <b class="btn">Renovar con los precios de hoy</b>, que muestra lo que cambia, la renueva y reinicia los 180 días. Renovar solo se ofrece en las vencidas; una <b>Caducada</b> (anulada) ya no se renueva ni se convierte.</p>
 </div>
 
-<h3 id="v-actuaciones">Actuaciones</h3>
+<h3 id="v-actuaciones" data-roles="odo">Actuaciones</h3>
 <p class="quien">Entra: <span class="rol r-odo">Odontólogo</span> — <b>solo</b> el designado responsable clínico</p>
 <p>El catálogo de <b>qué puede registrar el auxiliar</b>. Cada procedimiento se habilita o se
 deshabilita uno a uno, y cada cambio queda con su fecha, su autor y el motivo.</p>
@@ -3120,7 +3126,7 @@ deshabilita uno a uno, y cada cambio queda con su fecha, su autor y el motivo.</
 <p>Habilitar una actuación es una <b>decisión clínica</b>, no de configuración: por eso no la
 toma Administración sino el responsable clínico. Los demás odontólogos no ven la opción en el menú; si abren la pantalla por su dirección, ven el catálogo <b>en solo lectura</b> (el aviso lo dice) y no pueden habilitar ni retirar.</p>
 
-<h3 id="v-accesos">Registro de accesos</h3>
+<h3 id="v-accesos" data-roles="odo">Registro de accesos</h3>
 <p class="quien">Entra: <span class="rol r-odo">Odontólogo</span> — <b>solo</b> el designado responsable clínico</p>
 <p>Quién abrió qué historia y cuándo. También quedan los <b>intentos denegados</b>, que suelen
 decir más que los accesos correctos.</p>
@@ -3139,7 +3145,7 @@ incidentes) no deja asiento aquí.</p>
   confunda con «no hay accesos».</p>
 </div>
 
-<h3 id="v-admin">Administración</h3>
+<h3 id="v-admin" data-roles="adm">Administración</h3>
 <p class="quien">Entra: <span class="rol r-adm">Administración</span></p>
 <p>La configuración del consultorio, en el menú <b>Administración</b>:</p>
 <table>
@@ -3170,7 +3176,7 @@ rigió cada uno y quién lo registró. Abajo, <b>«¿Qué precio regía el día�
   prestador que faltan para generar un RDA, que nunca se completa con datos inventados.</figcaption>
 </figure>
 
-<h3 id="v-perfil">Mi perfil</h3>
+<h3 id="v-perfil" data-roles="odo aux rec adm">Mi perfil</h3>
 <p class="quien">Entran: <span class="rol r-odo">Odontólogo</span> <span class="rol r-aux">Auxiliar</span> <span class="rol r-rec">Recepción</span> <span class="rol r-adm">Administración</span></p>
 <p>Los datos de su propia cuenta.</p>
 <ul>
@@ -3184,7 +3190,7 @@ rigió cada uno y quién lo registró. Abajo, <b>«¿Qué precio regía el día�
   Administración, no cada persona.</li>
 </ul>
 
-<h3 id="v-avisos">Notificaciones (la campana)</h3>
+<h3 id="v-avisos" data-roles="odo aux rec adm">Notificaciones (la campana)</h3>
 <p class="quien">Entran: <span class="rol r-odo">Odontólogo</span> <span class="rol r-aux">Auxiliar</span> <span class="rol r-rec">Recepción</span> <span class="rol r-adm">Administración</span></p>
 <p>El panel de la campana, en la barra superior — en pantalla se titula <b>Notificaciones</b>. Tiene tres partes:</p>
 <table>
@@ -3201,7 +3207,7 @@ rigió cada uno y quién lo registró. Abajo, <b>«¿Qué precio regía el día�
 
 <hr>
 
-<h3 id="v-resumen">Ficha ▸ Resumen</h3>
+<h3 id="v-resumen" data-roles="odo aux adm">Ficha ▸ Resumen</h3>
 <p class="quien">Entran: <span class="rol r-odo">Odontólogo</span> <span class="rol r-aux">Auxiliar</span> <span class="rol r-adm">Administración</span></p>
 <p>La vista rápida del paciente: alertas clínicas, higiene oral, documentos e historial de
 odontogramas.</p>
@@ -3258,7 +3264,7 @@ lo pidió lo haya recibido.</b> Lo que no se pudo copiar se declara con su motiv
   <figcaption>Tras entregar: las dos huellas y la constancia en <b>Copias entregadas</b>.</figcaption>
 </figure>
 
-<h3 id="v-atencion">Ficha ▸ Atención</h3>
+<h3 id="v-atencion" data-roles="odo aux">Ficha ▸ Atención</h3>
 <p class="quien">Entran: <span class="rol r-odo">Odontólogo</span> <span class="rol r-aux">Auxiliar</span></p>
 <p>Cada visita del paciente. Es donde se diagnostica, se registra la evolución, se firma y se
 cierra. Tiene cinco pestañas.</p>
@@ -3279,7 +3285,7 @@ cierra. Tiene cinco pestañas.</p>
   <li><b>Revisar, firmar y cerrar</b> — ver <a href="#flujo-atencion">El ciclo de una
   atención</a>.</li>
 </ul>
-<h3 id="v-historia">Ficha ▸ Historia clínica</h3>
+<h3 id="v-historia" data-roles="odo aux adm">Ficha ▸ Historia clínica</h3>
 <p class="quien">Entran: <span class="rol r-odo">Odontólogo</span> escribe · <span class="rol r-aux">Auxiliar</span> escribe el motivo y los antecedentes · <span class="rol r-adm">Administración</span> sin el detalle clínico</p>
 <p>El documento permanente: datos personales, antecedentes, alergias y hábitos. Es
 <b>una sola por paciente</b> y se va completando; lo que se registra por visita es la
@@ -3301,7 +3307,7 @@ atención.</p>
   llene y luego no guarde.</p>
 </div>
 
-<h3 id="v-odontograma">Ficha ▸ Odontograma</h3>
+<h3 id="v-odontograma" data-roles="odo aux">Ficha ▸ Odontograma</h3>
 <p class="quien">Entran: <span class="rol r-odo">Odontólogo</span> <span class="rol r-aux">Auxiliar</span> — Administración <b>no</b></p>
 <p>El estado de la boca y el plan de tratamiento, en dos pestañas.</p>
 <ul>
@@ -3326,12 +3332,12 @@ atención.</p>
   Reintentar volvería a fallar, y forzar borraría el trabajo del otro.</p>
 </div>
 
-<h3 id="v-periodontograma">Ficha ▸ Periodontograma</h3>
+<h3 id="v-periodontograma" data-roles="odo aux">Ficha ▸ Periodontograma</h3>
 <p class="quien">Entran: <span class="rol r-odo">Odontólogo</span> <span class="rol r-aux">Auxiliar</span> — Recepción y Administración <b>no</b></p>
 <p>El sondaje periodontal y su diagnóstico de 2017, un examen por versión, con sus indicadores, su historial y su PDF. Ver
 <a href="#periodontograma">Registrar el periodontograma</a>.</p>
 
-<h3 id="v-tratamientos">Ficha ▸ Tratamientos</h3>
+<h3 id="v-tratamientos" data-roles="odo aux adm">Ficha ▸ Tratamientos</h3>
 <p class="quien">Entran: <span class="rol r-odo">Odontólogo</span> <span class="rol r-aux">Auxiliar</span> <span class="rol r-adm">Administración</span> — Recepción <b>no</b></p>
 <p>Lo que se le está haciendo al paciente y cuánto se ha cobrado de cada cosa.</p>
 <ul>
@@ -3346,7 +3352,7 @@ atención.</p>
   atenciones, con su pieza y lo que falta.</li>
 </ul>
 
-<h3 id="v-presupuesto">Ficha ▸ Presupuesto</h3>
+<h3 id="v-presupuesto" data-roles="odo rec adm">Ficha ▸ Presupuesto</h3>
 <p class="quien">Entran: <span class="rol r-odo">Odontólogo</span> <span class="rol r-rec">Recepción</span> <span class="rol r-adm">Administración</span> — el auxiliar <b>no</b></p>
 <p>Lo propuesto al paciente y qué aceptó, línea por línea.</p>
 <ul>
@@ -3362,11 +3368,11 @@ atención.</p>
   <li><b>Recepción</b> no ve el diente ni las observaciones clínicas.</li>
 </ul>
 
-<h3 id="v-cartera-paciente">Ficha ▸ Cartera</h3>
+<h3 id="v-cartera-paciente" data-roles="odo aux rec adm">Ficha ▸ Cartera</h3>
 <p class="quien">Entran: <span class="rol r-odo">Odontólogo</span> <span class="rol r-aux">Auxiliar</span> <span class="rol r-rec">Recepción</span> <span class="rol r-adm">Administración</span></p>
 <p>Los movimientos de ese paciente y su saldo. Es la misma pantalla de Cartera, filtrada.</p>
 
-<h3 id="v-documentos">Ficha ▸ Documentos</h3>
+<h3 id="v-documentos" data-roles="odo aux rec adm">Ficha ▸ Documentos</h3>
 <p class="quien">Entran: <span class="rol r-odo">Odontólogo</span> <span class="rol r-aux">Auxiliar</span> <span class="rol r-rec">Recepción</span> <span class="rol r-adm">Administración</span> — cada uno ve los suyos</p>
 <p>Los <b>cuatro documentos que firma el paciente</b>, en un solo sitio. <b>No es una
 pestaña</b>: se abre desde el menú de cada fila en Pacientes.</p>
@@ -3386,7 +3392,7 @@ pestaña</b>: se abre desde el menú de cada fila en Pacientes.</p>
   esos botones.</p>
 </div>
 
-<h3 id="v-firma">La pantalla del paciente</h3>
+<h3 id="v-firma" data-roles="odo aux rec">La pantalla del paciente</h3>
 <p class="quien">La abre el <b>paciente</b>, sin usuario del sistema</p>
 <p>Cuando se pide una firma, el sistema genera un <b>enlace con código QR</b>. El paciente lo
 abre en su celular o en la tablet que se le pasa, lee el documento y firma con el dedo.</p>
@@ -3413,7 +3419,7 @@ abre en su celular o en la tablet que se le pasa, lee el documento y firma con e
   documento y se firma a mano.</figcaption>
 </figure>
 
-<h2 id="ref-roles">Qué puede hacer cada rol</h2>
+<h2 id="ref-roles" data-roles="odo aux rec adm">Qué puede hacer cada rol</h2>
 
 <div class="tabla-scroll">
 <table>
@@ -3497,9 +3503,9 @@ abre en su celular o en la tablet que se le pasa, lee el documento y firma con e
   Administración necesita ese contenido para su trabajo, quien debe consultarlo es un rol clínico.</p>
 </div>
 
-<h2 id="ref-estados">Estados y qué significan</h2>
+<h2 id="ref-estados" data-roles="odo aux rec adm">Estados y qué significan</h2>
 
-<h3>Cita</h3>
+<h3 data-roles="odo aux rec adm">Cita</h3>
 <table>
   <tbody>
     <tr><td><b>Programada</b></td><td>Agendada, sin confirmar con el paciente.</td></tr>
@@ -3509,7 +3515,7 @@ abre en su celular o en la tablet que se le pasa, lee el documento y firma con e
   </tbody>
 </table>
 
-<h3>Atención</h3>
+<h3 data-roles="odo aux">Atención</h3>
 <table>
   <tbody>
     <tr><td><b>Borrador / Sin firmar</b></td><td>Se está registrando. Se puede editar.</td></tr>
@@ -3520,7 +3526,7 @@ abre en su celular o en la tablet que se le pasa, lee el documento y firma con e
   </tbody>
 </table>
 
-<h3>Presupuesto y sus líneas</h3>
+<h3 data-roles="odo rec adm">Presupuesto y sus líneas</h3>
 <table>
   <tbody>
     <tr><td><b>Borrador</b></td><td>Se está armando.</td></tr>
@@ -3535,7 +3541,7 @@ abre en su celular o en la tablet que se le pasa, lee el documento y firma con e
   </tbody>
 </table>
 
-<h3>Movimiento de cartera</h3>
+<h3 data-roles="odo aux rec adm">Movimiento de cartera</h3>
 <table>
   <tbody>
     <tr><td><b>Pendiente</b></td><td>Un cargo que se debe, total o parcialmente.</td></tr>
@@ -3544,7 +3550,7 @@ abre en su celular o en la tablet que se le pasa, lee el documento y firma con e
     <tr><td><b>Anulado</b></td><td>Sin efecto, con constancia.</td></tr>
   </tbody>
 </table>
-<h3>Orden de estudio y remisión</h3>
+<h3 data-roles="odo aux">Orden de estudio y remisión</h3>
 <table>
   <tbody>
     <tr><td><b>Pendiente</b></td><td>Pedida; falta el resultado (en la orden) o la respuesta del especialista (en la remisión).</td></tr>
@@ -3553,7 +3559,7 @@ abre en su celular o en la tablet que se le pasa, lee el documento y firma con e
   </tbody>
 </table>
 
-<h3>Solicitud sobre datos personales</h3>
+<h3 data-roles="rec adm">Solicitud sobre datos personales</h3>
 <table>
   <tbody>
     <tr><td><b>Radicada</b></td><td>Recibida; el plazo corre desde ese día.</td></tr>
@@ -3564,7 +3570,7 @@ abre en su celular o en la tablet que se le pasa, lee el documento y firma con e
   </tbody>
 </table>
 
-<h3>Reporte del RIPS</h3>
+<h3 data-roles="adm">Reporte del RIPS</h3>
 <table>
   <tbody>
     <tr><td><b>Listo localmente</b></td><td>Generado y comprobado por Biodont; todavía no se ha enviado. No es un RIPS aprobado.</td></tr>
@@ -3575,7 +3581,7 @@ abre en su celular o en la tablet que se le pasa, lee el documento y firma con e
   </tbody>
 </table>
 
-<h2 id="ref-problemas">Si algo no funciona</h2>
+<h2 id="ref-problemas" data-roles="odo aux rec adm">Si algo no funciona</h2>
 
 <div class="tabla-scroll">
 <table>
@@ -3677,7 +3683,7 @@ abre en su celular o en la tablet que se le pasa, lee el documento y firma con e
 </table>
 </div>
 
-<h2 id="ref-glosario">Glosario</h2>
+<h2 id="ref-glosario" data-roles="odo aux rec adm">Glosario</h2>
 <table>
   <tbody>
     <tr><td><b>Adenda</b></td><td>Corrección que se añade a un documento ya firmado, sin modificarlo. Va fechada y firmada.</td></tr>
@@ -3705,7 +3711,7 @@ abre en su celular o en la tablet que se le pasa, lee el documento y firma con e
   </tbody>
 </table>
 
-<h2 id="ref-practicar">Practicar con datos de ejemplo</h2>
+<h2 id="ref-practicar" data-roles="odo aux rec adm">Practicar con datos de ejemplo</h2>
 
 <p>Antes de usar Biodont con pacientes reales conviene practicar. El sistema trae un juego de
 datos de ejemplo — pacientes ficticios con citas, historias, tratamientos y movimientos — para
